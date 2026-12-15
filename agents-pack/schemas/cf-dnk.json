@@ -1,0 +1,27 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "dnk",
+  "notes",
+  "confidence"
+ ],
+ "properties": {
+  "dnk": {
+   "type": "string",
+   "description": "full markdown brand DNA, 3000–4500 characters"
+  },
+  "notes": {
+   "type": "string",
+   "description": "Uzbek, 1–2 sentences: what changed"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ }
+}

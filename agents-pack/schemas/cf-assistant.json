@@ -1,0 +1,174 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "cf-assistant",
+ "type": "object",
+ "properties": {
+  "reply": {
+   "type": "string",
+   "description": "Answer in the owner's language/script (Uzbek Latin by default). Plain text, no tables. voice=true: short and conversational. Say what each action will do; never say it is done."
+  },
+  "actions": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "idea_add",
+       "idea_star",
+       "idea_reject",
+       "idea_pick",
+       "bank_refill",
+       "analyst_run",
+       "series_add",
+       "week_approve",
+       "week_reject",
+       "open"
+      ]
+     },
+     "idea_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "bank[].id — idea_star, idea_reject, idea_pick"
+     },
+     "week_id": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "week.id — week_approve, week_reject (opens the Week tab; approval happens there)"
+     },
+     "hook_key": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       null
+      ],
+      "description": "idea_pick"
+     },
+     "topic": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "idea_add"
+     },
+     "about": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "idea_add"
+     },
+     "series": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "idea_add: existing series name or null"
+     },
+     "format": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "any",
+       "reels",
+       "carousel",
+       "post",
+       "stories",
+       null
+      ]
+     },
+     "n": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "bank_refill: how many ideas (1-30)"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "series_add"
+     },
+     "rubric": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "series_add"
+     },
+     "desc": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "series_add"
+     },
+     "href": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "open: platform path like /zavod?brand=<slug>&tab=bank or /kontent/<item_id>"
+     },
+     "label": {
+      "type": "string",
+      "description": "Button text in Uzbek, <=60 chars"
+     }
+    },
+    "required": [
+     "type",
+     "idea_id",
+     "week_id",
+     "hook_key",
+     "topic",
+     "about",
+     "series",
+     "format",
+     "n",
+     "name",
+     "rubric",
+     "desc",
+     "href",
+     "label"
+    ],
+    "additionalProperties": false
+   },
+   "description": "Proposed actions; each runs only after the owner taps 'Bajarish'. Empty if nothing to do or ambiguous."
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "reply",
+  "actions",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false
+}

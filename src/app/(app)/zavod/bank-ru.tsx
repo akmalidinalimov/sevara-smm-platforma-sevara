@@ -1,0 +1,40 @@
+/**
+ * Modul B interfeysi uchun ruscha lug'at (D10). Integrator: src/lib/i18n-ru.ts dagi RU_EXACT ga qo'shish —
+ * `export const RU_EXACT = { ...BANK_RU, ... }` (yoki scripts/i18n/extra.txt orqali). Kirill (uzc) avtomatik.
+ * Kalit = interfeysdagi o'zbekcha matn (bo'shliqlar bitta, boshi-oxiri kesilgan).
+ */
+export const BANK_RU: Record<string, string> = {
+  "💡 G'oyalar banki": "💡 Банк идей", "🗂 Seriyalar": "🗂 Серии", "📊 Tahlil": "📊 Анализ",
+  "Bankda": "В банке", "★ Tanlangan": "★ Избранное", "Hook tanlangan": "Хук выбран", "Ishlab chiqarishda": "В производстве", "Rad etilgan": "Отклонено", "Hammasi": "Все",
+  "ishlab chiqarishga tayyor": "готово к производству", "Xilma-xillik": "Разнообразие", "maqsad": "цель", "ko'p": "много", "kam": "мало", "yaxshi": "хорошо",
+  "💡 Bankni to'ldirish": "💡 Пополнить банк", "📊 Hozir tahlil qilish": "📊 Анализировать сейчас", "tayyor": "готово", "xato": "ошибка", "navbatda": "в очереди",
+  "Bank to'la. Rad etsangiz yoki ishlab chiqarishga olsangiz, avtomatik to'ldiriladi.": "Банк полон. Если отклоните идею или возьмёте в производство, он пополнится автоматически.",
+  "Avtopilot yoqiq: bank har daqiqada tekshiriladi va maqsadgacha to'ldiriladi.": "Автопилот включён: банк проверяется каждую минуту и пополняется до цели.",
+  "Avtopilot o'chiq — bankni tugma bilan to'ldiring.": "Автопилот выключен — пополняйте банк кнопкой.",
+  "Barcha seriyalar": "Все серии", "Ko'rsatilmoqda:": "Показано:", "Bu filtr bo'yicha g'oya yo'q.": "По этому фильтру идей нет.",
+  "＋ O'z g'oyamni qo'shish": "＋ Добавить свою идею", "O'z g'oyangiz": "Ваша идея", "Mavzu": "Тема", "Qisqa tavsif (ixtiyoriy)": "Краткое описание (необязательно)",
+  "Mavzuni yozing — agent unga 5 hook va qisqa reja yozib beradi.": "Напишите тему — агент напишет 5 хуков и краткий план.",
+  "Seriya": "Серия", "— seriyasiz —": "— без серии —", "Qo'shish": "Добавить", "Yopish": "Закрыть", "▲ Yopish": "▲ Свернуть", "▼ Batafsil": "▼ Подробнее",
+  "o'zim": "моя", "Tanlangan": "Избранное", "Yoqdi": "Нравится", "Yoqmadi": "Не нравится", "Rad etish": "Отклонить", "Bankka qaytarish": "Вернуть в банк",
+  "Signal:": "Сигнал:", "5 hook": "5 хуков", "Reja": "План", "Tanlash": "Выбрать", "Bekor qilish": "Отменить", "Bekor": "Отмена", "Saqlash va tanlash": "Сохранить и выбрать",
+  "↻ Boshqa 5 hook": "↻ Другие 5 хуков", "5 hook yozdirish": "Написать 5 хуков", "hooklar yozilmoqda": "хуки пишутся", "Hooklar yozilmoqda…": "Хуки пишутся…", "agent tavsiyasi": "совет агента",
+  "Provokatsiya": "Провокация", "Shok raqam": "Шок-цифра", "“Siz” muammosi": "Проблема «вы»", "Savol": "Вопрос", "Kinoya": "Ирония",
+  "E'tibor": "Внимание", "Ishonch": "Доверие", "Sotuv": "Продажа", "Saqlash": "Сохранить", "Ulashish": "Поделиться", "Obuna": "Подписка", "Hamkorlik": "Партнёрство",
+  "Karusel": "Карусель", "Har qanday": "Любой", "Qisqa": "Короткий", "O'rta": "Средний", "Uzun": "Длинный",
+  "Seriyalar": "Серии", "Yangi seriya": "Новая серия", "Seriya nomi": "Название серии", "Rubrika": "Рубрика", "— rubrikasiz —": "— без рубрики —", "Format": "Формат",
+  "Seriya g'oyasi (agent shunga qarab yozadi)": "Идея серии (агент пишет по ней)", "Seriya yaratish": "Создать серию", "💡 5 ta g'oya": "💡 5 идей",
+  "G'oyalarni ko'rish": "Смотреть идеи", "✎ Tahrirlash": "✎ Изменить", "To'xtatish": "Остановить", "Qayta yoqish": "Включить снова", "O'chirish": "Удалить",
+  "to'xtatilgan": "остановлена", "g'oyalar yozilmoqda": "идеи пишутся", "Hali seriya yo'q. Birinchisini pastda yarating.": "Серий пока нет. Создайте первую ниже.",
+  "Tahlilchi": "Аналитик", "Tahlil manbalari": "Источники анализа", "Instagram:": "Instagram:", "hali kiritilmagan": "ещё не введён", "brend profilida": "в профиле бренда",
+  "Raqobatchilar (har qatorda bitta Instagram nomi)": "Конкуренты (по одному Instagram-имени в строке)", "Direct'da ko'p beriladigan savollar (ixtiyoriy, keyin)": "Частые вопросы в Direct (необязательно, позже)",
+  "Bo'sh qolsa — agent taxmin qilmaydi, faqat ochiq manbalardan oladi.": "Если пусто — агент не додумывает, берёт только из открытых источников.",
+  "Xulosa": "Вывод", "Auditoriya:": "Аудитория:", "O'z natijalarimiz:": "Наши результаты:", "Yetishmayotgan ma'lumot:": "Не хватает данных:", "Issiq mavzular": "Горячие темы",
+  "Seriya / rubrika": "Серия / рубрика", "Kimga": "Для кого", "Dalil": "Доказательство", "manba": "источник", "Nima ishlayapti": "Что работает", "Qochish kerak": "Чего избегать",
+  "Raqobatchilar": "Конкуренты", "Ma'lumot yo'q.": "Нет данных.", "Mavsum va sanalar": "Сезон и даты", "Oldingi tahlillar": "Предыдущие анализы",
+  "Tahlil natijasi shu yerda chiqadi.": "Здесь появится результат анализа.", "Hali tahlil qilinmagan.": "Анализа ещё не было.", "ishonch:": "уверенность:",
+  "Saqlandi.": "Сохранено.", "Rad etildi. Bank avtomatik to'ldiriladi.": "Отклонено. Банк пополнится автоматически.", "G'oya qo'shildi — 5 hook yozilmoqda.": "Идея добавлена — пишутся 5 хуков.",
+  "Seriya yaratildi.": "Серия создана.", "Tahlil boshlandi — 2–5 daqiqa.": "Анализ запущен — 2–5 минут.", "5 hook qayta yozilmoqda.": "5 хуков пишутся заново.",
+  "Bu brendda Kontent zavodi o'chirilgan": "В этом бренде Контент-завод выключен", "G'oya topilmadi": "Идея не найдена", "Seriya topilmadi": "Серия не найдена",
+  "Mavzu 3–140 belgi bo'lsin": "Тема: 3–140 символов", "Seriya nomi 2–60 belgi": "Название серии: 2–60 символов", "Bunday nomli seriya bor": "Серия с таким названием уже есть",
+  "Rubrika brend profilida yo'q": "Такой рубрики нет в профиле бренда", "Faqat bankdagi g'oyani rad etish mumkin": "Отклонить можно только идею из банка",
+};

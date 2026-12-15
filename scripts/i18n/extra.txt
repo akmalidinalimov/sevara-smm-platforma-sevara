@@ -1,0 +1,315 @@
+Interfeys tili|Язык интерфейса
+Interfeys tili: o'zbekcha yoki ruscha. Profilingiz uchun saqlanadi.|Язык интерфейса: узбекский или русский. Сохраняется для вашего профиля.
+Kontent tili har brendda alohida (Brend sozlamalari → Kontent tili) — interfeys tiliga bog'liq emas.|Язык контента задаётся для каждого бренда (Настройки бренда → Язык контента) — от языка интерфейса не зависит.
+Til|Язык
+marja|маржа
+kechikayotganlar|опаздывают
+kutyapti:|ждут:
+tayyor|готово
+xato|ошибка
+ishlayapti|работает
+navbatda|в очереди
+kiritilmagan|не введён
+Ctrl K|Ctrl K
+## Ovoz|## Голос
+## Mumkin emas|## Запрещено
+## Har postda shart|## Обязательно в каждом посте
+🧪 Content Lab|🧪 Content Lab
+Content Lab|Content Lab
+🎬 Video montaj|🎬 Видеомонтаж
+🎞 Uslubli montaj|🎞 Монтаж по стилю
+🎤 Ekspert video|🎤 Экспертное видео
+Yangi montaj|Новый монтаж
+Yangi ekspert video|Новое экспертное видео
+O'z videongiz (xom material)|Ваше видео (исходник)
+Ekspert videosi (xom, telefonda olingan)|Видео эксперта (исходник, снято на телефон)
+Ko'rsatma (ixtiyoriy)|Указание (необязательно)
+Uslub|Стиль
+Maks. davomiylik, s (ixtiyoriy)|Макс. длительность, с (необязательно)
+Musiqa (ixtiyoriy)|Музыка (необязательно)
+✨ Reja tuzish|✨ Составить план
+So'nggi montajlar|Последние монтажи
+Namuna uslublar ({})|Образцы стилей ({})
++ Namuna qo'shish|+ Добавить образец
+Uslubni olish|Взять стиль
+Ekspert standarti|Стандарт эксперта
+Tayyor|Готово
+Tahlil qilinmoqda…|Анализируется…
+MP4 kerak|Нужен MP4
+Qayta tahlil|Повторный анализ
+✓ Rejani tasdiqlash va render|✓ Утвердить план и рендер
+Saqlanadigan bo'laklar ({})|Сохраняемые фрагменты ({})
+Subtitrlar ({})|Субтитры ({})
+Subtitrni saqlash|Сохранить субтитры
+Xom videoni ko'rish|Посмотреть исходник
+Montaj rejasi|План монтажа
+Reja tasdig'i|Утверждение плана
+Montaj rejasi tasdiqingizni kutmoqda →|План монтажа ждёт вашего утверждения →
+🔎 Profil auditi|🔎 Аудит профиля
+Profil auditi|Аудит профиля
+Auditni boshlash|Начать аудит
+↻ Auditni qayta boshlash|↻ Перезапустить аудит
+Instagram manzili|Адрес Instagram
++ Skrinshot yuklash|+ Загрузить скриншот
+Skrinshot yo'q — pozitsiya rejimi. To'liq audit uchun profil skrinshotlarini yuklang.|Нет скриншотов — режим позиционирования. Загрузите скриншоты профиля для полного аудита.
+Profil bahosi|Оценка профиля
+Pozitsiya|Позиционирование
+O'tmish|Прошлое
+Burilish|Поворот
+Hozir|Сейчас
+Missiya:|Миссия:
+Bio — 3 variant|Био — 3 варианта
+Nusxa|Копия
+Highlights|Highlights
+Rubrikalar|Рубрики
+Rubrikalarni qo'llash|Применить рубрики
+taklif|оффер
+Boshlang'ich 9 post (pin + lenta)|Стартовые 9 постов (закреп + лента)
+9 postni g'oyalarga qo'shish|Добавить 9 постов в идеи
+Ochiq tanqid — xavflar|Открытая критика — риски
+Nima qilish:|Что делать:
+Vizual: Sevaradan kutilmoqda|Визуал: ожидается от клиента
+Vizual kutilmoqda|Визуал ожидается
+Reklama rejasi bor|Есть рекламный план
+Maqsadlar →|Цели →
++ Maqsad qo'shish|+ Добавить цель
+📅 Oylik reja|📅 Месячный план
+📣 Reklama|📣 Реклама
+Reklama strategiyasi|Рекламная стратегия
+Maqsad|Цель
+Direct'ga yozish|Написать в Direct
+Sotuv|Продажи
+Tanishuv|Знакомство
+Mahsulotlar (Mahsulot bankidan, 1–3 ta)|Товары (из банка товаров, 1–3)
+Oylik budjet (ixtiyoriy)|Месячный бюджет (необязательно)
+Izoh|Комментарий
+Strategiya tuzish|Составить стратегию
+Budjet taqsimoti|Распределение бюджета
+Budjetni Moliyaga yozish|Записать бюджет в Финансы
+Moliyaga yozilgan|Записано в Финансы
+Budjet kiritilmagan — faqat reja (auditoriya, kreativ, matn)|Бюджет не указан — только план (аудитория, креативы, тексты)
+Auditoriyalar|Аудитории
+Nomi|Название
+Yosh|Возраст
+Jins|Пол
+Geo|Гео
+Kreativlar va matnlar|Креативы и тексты
+Kreativni yaratish|Создать креатив
+Kreativni ochish →|Открыть креатив →
+Kuzatiladigan ko'rsatkichlar|Отслеживаемые показатели
+To'xtatish qoidasi:|Правило остановки:
+Meta siyosati tekshiruvi|Проверка политики Meta
+🎯 Maqsadlar|🎯 Цели
+O'tgan oydan ko'chirish|Скопировать с прошлого месяца
++ Maqsad|+ Цель
+Metrika|Метрика
+Reja|План
+Asosiy|Основная
+asosiy|основная
+Saqlash|Сохранить
+Bekor|Отмена
+Bu oyga maqsad qo'yilmagan.|На этот месяц цели не заданы.
+avto|авто
+qo'lda|вручную
+avto + qo'lda|авто + вручную
+Yo'lda|По плану
+Biroz orqada|Немного отстаём
+Orqada|Отстаём
+Yakunlangan oy|Завершённый месяц
++ Fakt|+ Факт
++ qo'lda qo'shish|+ добавить вручную
+o'chirish|удалить
+Obunachi o'sishi|Рост подписчиков
+Lid (Direct)|Лиды (Direct)
+Yangi hamkor|Новые партнёры
+Boshqa|Другое
+Maqsadlar bajarilishi|Выполнение целей
+Rubrikalar ulushi yig'indisi 100 bo'lishi kerak|Сумма долей рубрик должна быть 100
+Reja 0 dan katta butun son bo'lsin|План — целое число больше 0
+Taklif postlari 30% dan oshdi — profil "sotuv sahifasi"ga aylanmasin|Продающих постов больше 30% — профиль не должен стать витриной
+🤝 Hamkorlar|🤝 Партнёры
+🤝 Hamkorlar voronkasi|🤝 Воронка партнёров
+Jamoaga qiziqqan ayollar: Direct'dan kelgan lid → suhbat → taqdimot → hamkor. Faqat organik va Direct — reklama orqali emas.|Женщины, заинтересованные в команде: лид из Direct → беседа → презентация → партнёр. Только органика и Direct — не через рекламу.
+Yangi lidlar|Новые лиды
+Hamkor bo'ldi|Стала партнёром
+Konversiya|Конверсия
+Jarayonda|В работе
+Muddati o'tgan|Просрочено
+Lidlar|Лиды
++ Lid|+ Лид
+Qiziqdi|Заинтересовалась
+Suhbat|Беседа
+Taqdimot|Презентация
+Rad etdi|Отказалась
+Yangi lid|Новый лид
+Lidni tahrirlash|Редактировать лид
+Faqat ism va aloqa yozing — pasport, karta, manzil kiritmang|Только имя и контакт — без паспорта, карты, адреса
+Ism|Имя
+Aloqa (@handle yoki telefon, ixtiyoriy)|Контакт (@handle или телефон, необязательно)
+Manba|Источник
+Qaysi kontentdan (ixtiyoriy)|Из какого контента (необязательно)
+Keyingi qadam|Следующий шаг
+Sana|Дата
+Izoh|Комментарий
+Bosqich|Этап
+E'tiroz|Возражение
+Vaqtim yo'q|Нет времени
+Pulim yo'q|Нет денег
+Bu piramida emasmi?|Это не пирамида?
+Oilam qarshi|Семья против
+Uddalay olmayman|Не справлюсь
+Izoh (Direct)|Комментарий
+Stories|Stories
+Tavsiya|Рекомендация
+Javob (Hamkor to'plamidan):|Ответ (из набора для партнёров):
+Tahrirlash|Редактировать
+O'chirish|Удалить
+Yopish|Закрыть
+Hamkor to'plami|Набор для партнёров
+Direct uchun birinchi javob, 5 ta e'tirozga javob, follow-up xabarlar, taqdimot rejasi va taklif postlari. Daromad va'dasi yo'q — faqat o'z yo'lingiz, mahsulot va jamoa.|Первый ответ в Direct, ответы на 5 возражений, follow-up сообщения, план презентации и посты-приглашения. Без обещаний дохода — только ваш путь, продукт и команда.
+Izoh (ixtiyoriy)|Комментарий (необязательно)
+To'plam yaratish|Создать набор
+Qayta yaratish|Создать заново
+Birinchi javob (Direct)|Первый ответ (Direct)
+E'tirozlarga javob|Ответы на возражения
+Follow-up xabarlar|Follow-up сообщения
+Taqdimotni karusel qilish|Сделать карусель из презентации
+Karuselni ochish →|Открыть карусель →
+Taklif postlari (organik)|Посты-приглашения (органика)
+Postlarni g'oyalarga qo'shish|Добавить посты в идеи
+✓ G'oyalarga qo'shilgan|✓ Добавлено в идеи
+Ochiq tanqid — xavflar|Честная критика — риски
+Nusxa|Копировать
+Hamkor to'plami tayyorlanmoqda.|Набор для партнёров готовится.
+Ism 2–60 belgi bo'lsin|Имя — 2–60 символов
+Bu e'tirozga javob uchun pastda "Hamkor to'plami"ni yarating.|Чтобы получить ответ на это возражение, создайте «Набор для партнёров» ниже.
+🎯 Loyihalar|🎯 Проекты
+Barcha loyihalaringiz bitta ekranda: haftalik fokus, vaqt va asosiy raqamlar.|Все ваши проекты на одном экране: фокус недели, время и главные цифры.
+Bu hafta|Эта неделя
+Bu hafta fokus|Фокус недели
+Fokus qo'shish…|Добавить фокус…
+Soat reja|План, ч
+Soat fakt|Факт, ч
+Vaqt taqsimoti|Распределение времени
+Har loyiha kartasida haftalik soat rejasini kiriting.|Введите план часов на неделю в карточке каждого проекта.
+Shaxsiy brend|Личный бренд
+Greenleaf jamoasi|Команда Greenleaf
+SMM agentlik|SMM-агентство
++ Loyiha|+ Проект
+Loyiha nomi|Название проекта
+Qo'shish|Добавить
+Oy rejasi:|План месяца:
+Sizni kutyapti:|Ждут вас:
+Bu hafta yangi lid:|Новых лидов за неделю:
+Muddati o'tgan follow-up:|Просроченных follow-up:
+Shu oy hamkor bo'ldi:|Новых партнёров за месяц:
+Hamkorlar voronkasi →|Воронка партнёров →
+Shu oy foyda:|Прибыль за месяц:
+Marja:|Маржа:
+Mijoz brendlar:|Клиентских брендов:
+Muddati o'tgan qarz:|Просроченный долг:
+Moliya →|Финансы →
++ Maqsad|+ Цель
+Fokus 1–80 belgi bo'lsin|Фокус — 1–80 символов
+Haftada ko'pi bilan 3 ta fokus|Не больше 3 фокусов в неделю
+Soat 0–168 butun son bo'lsin|Часы — целое число 0–168
+Ko'pi bilan 4 ta loyiha|Не больше 4 проектов
+🎓 Akademiya|🎓 Академия
+🎓 Jamoa akademiyasi|🎓 Академия команды
+📚 Darslar|📚 Уроки
+👩‍👩‍👧 Jamoa|👩‍👩‍👧 Команда
+Tayyor darslar|Готовые уроки
+Jamoa a'zolari|Участницы команды
+O'rtacha progress|Средний прогресс
+7 kunlik start|Старт за 7 дней
+Kun|День
+Nomi|Название
+Turi|Тип
+Daqiqa|Минуты
+Holat|Статус
+Tayyor|Готово
+Qoralama|Черновик
+Dars|Урок
+Vazifa|Задание
+Skript|Скрипт
+Dars matni AI qoralamasi — o'qib, "Tayyor" qiling|Текст урока — черновик ИИ, проверьте и отметьте «Готово»
+Matn hali yozilmagan. Reja:|Текст ещё не написан. План:
+Bugungi vazifa:|Задание на сегодня:
+Tekshiruv savollari (jamoa chatiga)|Вопросы для проверки (в чат команды)
+Nusxa (Telegram)|Копировать (Telegram)
+✓ Nusxa olindi|✓ Скопировано
+✨ AI bilan yozish|✨ Написать с ИИ
+Tahrirlash|Редактировать
+Tayyor deb belgilash|Отметить как готовый
+Qoralamaga qaytarish|Вернуть в черновик
+Sarlavha|Заголовок
+Dars matni|Текст урока
+Bugungi vazifa|Задание на сегодня
+Bekor qilish|Отмена
+A'zo qo'shish|Добавить участницу
+Faqat ism va boshlagan sana — telefon, manzil kabi shaxsiy ma'lumot kiritilmaydi.|Только имя и дата начала — телефон, адрес и другие личные данные не вводятся.
+Ism|Имя
+Boshlagan sana|Дата начала
+Bosqich|Этап
+Qo'shish|Добавить
+Jamoa va progress|Команда и прогресс
+Hali tayyor dars yo'q — progress "—" ko'rinadi.|Готовых уроков пока нет — прогресс показан как «—».
+Hali a'zo qo'shilmagan.|Участниц пока нет.
+Yangi|Новая
+O'qiyapti|Учится
+Faol|Активная
+Lider|Лидер
+Akademiya →|Академия →
+Dars tayyor — jamoaga ochiq.|Урок готов — открыт для команды.
+Qoralamaga qaytarildi.|Возвращено в черновик.
+Dars matni yozilmoqda.|Текст урока пишется.
+A'zo qo'shildi.|Участница добавлена.
+Avval dars matnini yozing (kamida 100 belgi)|Сначала напишите текст урока (не меньше 100 символов)
+Sarlavha 2–100 belgi bo'lsin|Заголовок — 2–100 символов
+Matn 6000 belgidan oshmasin|Текст — не больше 6000 символов
+Vazifa 300 belgidan oshmasin|Задание — не больше 300 символов
+Daqiqa 3–60 butun son bo'lsin|Минуты — целое число 3–60
+Boshlagan sanani tanlang|Выберите дату начала
+Faqat tayyor darsni belgilash mumkin|Отмечать можно только готовые уроки
+Tayyor darsni qayta yozish uchun avval qoralamaga qaytaring|Чтобы переписать готовый урок, сначала верните его в черновик
+Rahbar brendi topilmadi|Бренд руководителя не найден
+Jamoaga yangi qo'shilgan ayollar uchun "7 kunlik start": har kuni bitta qisqa dars va bitta vazifa. Darslarni Telegram'ga nusxa qilib yuborasiz.|«Старт за 7 дней» для новых участниц команды: каждый день один короткий урок и одно задание. Уроки копируете и отправляете в Telegram.
+Akademiya:|Академия:
+a'zo, o'rtacha progress|участниц, средний прогресс
+✅ Bugun nima qilish kerak|✅ Что сделать сегодня
+💰 Moliya|💰 Финансы
+📊 Asosiy ko'rsatkichlar|📊 Ключевые показатели
+Kutayotgan ish yo'q ✅|Ожидающих задач нет ✅
+Hammasi reja bo'yicha|Всё по плану
+Agentlik foydasi|Прибыль агентства
+Tushum (hisoblangan)|Выручка (начислено)
+Qo'lga tushdi|Получено
+Muddati o'tgan to'lovlar|Просроченные платежи
+Xarajat|Расходы
+hammasi olingan|всё получено
+hammasi o'z vaqtida|всё вовремя
+30 kundan ko'p kechikkan|просрочка больше 30 дней
+undiring|взыщите
+20% dan ko'p oshdi|выросли больше чем на 20%
+me'yorda|в норме
+foyda bor|есть прибыль
+zarar|убыток
+o'tgan oydan kam|меньше прошлого месяца
+o'tgan oyda ma'lumot yo'q|нет данных за прошлый месяц
+tushum yo'q|выручки нет
+Batafsil →|Подробнее →
+jadvaldan orqada|отстаёт от графика
+reja yo'q|плана нет
+Asosiy maqsad|Главная цель
+maqsad qo'yilmagan|цель не задана
+Maqsad qo'yish →|Задать цель →
+Hamkorlar (shu oy)|Партнёры (этот месяц)
+follow-up o'z vaqtida|follow-up вовремя
+post rejalashtirilmagan|посты не запланированы
+hammasi tayyor|всё готово
+Jamoa akademiyasi|Академия команды
+Reja bo'yicha|По плану
+E'tibor kerak|Нужно внимание
+Muammo|Проблема
+Bu haftaga post rejalashtirilmagan|На эту неделю посты не запланированы
+Shoshilinch ish yo'q — keyingi haftani rejalashtiring|Срочных дел нет — запланируйте следующую неделю

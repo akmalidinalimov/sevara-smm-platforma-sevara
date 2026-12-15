@@ -1,0 +1,200 @@
+{
+ "type": "object",
+ "properties": {
+  "first_reply": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "objections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "enum": [
+       "time",
+       "money",
+       "mlm",
+       "family",
+       "confidence"
+      ]
+     },
+     "client_says": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "answer": {
+      "type": "string",
+      "maxLength": 700
+     }
+    },
+    "required": [
+     "key",
+     "client_says",
+     "answer"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 5,
+   "maxItems": 5
+  },
+  "followups": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "day": {
+      "type": "integer",
+      "enum": [
+       1,
+       3,
+       7
+      ]
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 400
+     }
+    },
+    "required": [
+     "day",
+     "text"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "presentation": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "slides": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string",
+        "maxLength": 80
+       },
+       "points": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "maxLength": 160
+        },
+        "minItems": 2,
+        "maxItems": 4
+       }
+      },
+      "required": [
+       "title",
+       "points"
+      ],
+      "additionalProperties": false
+     },
+     "minItems": 8,
+     "maxItems": 8
+    }
+   },
+   "required": [
+    "title",
+    "slides"
+   ],
+   "additionalProperties": false
+  },
+  "offer_posts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "carousel",
+       "reels",
+       "post"
+      ]
+     },
+     "hook": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "angle": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "rubric": {
+      "type": "string",
+      "maxLength": 30
+     }
+    },
+    "required": [
+     "format",
+     "hook",
+     "angle",
+     "rubric"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "risks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "problem": {
+      "type": "string",
+      "maxLength": 160
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "fix": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "problem",
+     "why",
+     "fix"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "maxItems": 6
+  },
+  "notes": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "required": [
+  "first_reply",
+  "objections",
+  "followups",
+  "presentation",
+  "offer_posts",
+  "risks",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false
+}

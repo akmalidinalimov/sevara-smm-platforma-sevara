@@ -1,0 +1,105 @@
+{
+ "type": "object",
+ "properties": {
+  "mode": {
+   "type": "string",
+   "enum": [
+    "full",
+    "update"
+   ]
+  },
+  "files_processed": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "knowledge_path": {
+   "type": "string"
+  },
+  "facts_per_section": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "section": {
+      "type": "string"
+     },
+     "count": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "section",
+     "count"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "conflicts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string"
+     },
+     "versions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "topic",
+     "versions"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "gaps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "topic",
+     "question"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "mode",
+  "files_processed",
+  "knowledge_path",
+  "facts_per_section",
+  "conflicts",
+  "gaps",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "brand-analyst"
+}

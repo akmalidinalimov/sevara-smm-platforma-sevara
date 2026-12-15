@@ -1,0 +1,74 @@
+/* Kontent zavodi — "shisha" uslubi (v2.5). Faqat .zv ichida ishlaydi: platformaning qolgan sahifalariga ta'sir qilmaydi.
+   Ranglar platforma o'zgaruvchilaridan (yashil, mavzu va tungi rejim bilan birga o'zgaradi). */
+.zv{overflow-x:clip;--zg:color-mix(in srgb,var(--surface) 62%,transparent);--zg2:color-mix(in srgb,var(--surface) 82%,transparent);--zedge:color-mix(in srgb,var(--surface) 80%,transparent);
+  --zsh:0 1px 1px rgba(15,29,12,.03),0 10px 30px rgba(15,29,12,.08);--zin:inset 0 1px 0 color-mix(in srgb,var(--surface) 90%,transparent);
+  --zr:22px;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1);position:relative;isolation:isolate;padding-bottom:12px}
+.zv-bg{position:absolute;inset:-24px 0 auto;height:620px;z-index:-1;overflow:hidden;pointer-events:none;border-radius:0 0 40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 35%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 35%,#000 35%,transparent 80%)}
+.zv-bg i{position:absolute;border-radius:50%;filter:blur(64px);opacity:.5;animation:zdrift 20s ease-in-out infinite alternate}
+.zv-bg i:nth-child(1){width:360px;height:360px;background:color-mix(in srgb,var(--accent) 45%,#fff);left:-90px;top:-80px}
+.zv-bg i:nth-child(2){width:300px;height:300px;background:color-mix(in srgb,var(--accent3) 30%,#e9f7ff);right:-60px;top:40px;animation-duration:24s}
+.zv-bg i:nth-child(3){width:280px;height:280px;background:color-mix(in srgb,var(--accent) 25%,#fff6dd);left:38%;top:260px;animation-duration:28s}
+@keyframes zdrift{to{transform:translate(40px,50px) scale(1.12)}}
+
+/* shisha sirt */
+.zv .card,.zv .zv-hero,.zv .zv-tabs,.zv .notice,.zv .kpis>div,.zv .chip{background:var(--zg);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--zedge);box-shadow:var(--zsh),var(--zin)}
+.zv .card{border-radius:var(--zr);padding:20px;transition:transform .45s var(--spring),box-shadow .3s}
+.zv .card .card{background:var(--zg2);box-shadow:var(--zin)}
+.zv .notice{border-radius:16px}
+.zv .notice.ok{background:color-mix(in srgb,var(--accent) 12%,var(--zg))}.zv .notice.bad{background:color-mix(in srgb,var(--bad) 10%,var(--zg))}
+
+/* sarlavha bloki */
+.zv-hero{border-radius:28px;padding:22px 24px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--zg2),var(--zg))!important}
+.zv-hero:before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 66%);animation:zdrift 12s ease-in-out infinite alternate}
+.zv-hero h1{margin:0 0 6px;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.025em;line-height:1.1;display:flex;gap:12px;align-items:center;position:relative}
+.zv-hero h1 .zv-logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent);flex:none}
+.zv-hero .sub{margin:0 0 14px;max-width:70ch;position:relative}
+.zv-flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:relative}
+.zv-flow span{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--zg2);border:1px solid var(--zedge);white-space:nowrap}
+.zv-flow span.ap{background:color-mix(in srgb,var(--accent) 18%,var(--zg2));color:var(--accent2)}
+.zv .chips{position:relative}
+.zv .chip{transition:all .35s var(--ease)}.zv .chip.on{background:var(--ink);color:var(--ink-fg);border-color:transparent}
+
+/* tablar: shisha segment */
+.zv-tabs{display:flex;gap:4px;padding:6px;border-radius:20px;margin:16px 0 16px!important;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;position:sticky;top:8px;z-index:5}
+.zv-tabs::-webkit-scrollbar{display:none}
+.zv-tabs a{display:inline-flex;gap:7px;align-items:center;flex:0 0 auto;white-space:nowrap;padding:9px 14px;border-radius:15px;font-weight:650;font-size:14px;color:var(--muted);background:none!important;transition:color .3s,background .3s,transform .4s var(--spring)}
+.zv-tabs a:hover{color:var(--text)}
+.zv-tabs a.on{background:var(--surface)!important;color:var(--accent2);box-shadow:0 2px 10px rgba(15,29,12,.08),inset 0 1px 0 #fff}
+.zv-tabs a.on svg{transform:scale(1.1)}
+.zv svg.zi{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .45s var(--spring)}
+
+/* raqam kartalari (KPI) */
+.zv .kpis{gap:10px}
+.zv .kpis>div{border-radius:18px;padding:14px 16px;transition:transform .45s var(--spring)}
+.zv .kpis>div b{font-size:24px;letter-spacing:-.03em}
+.zv .kpis>div:hover,.zv .card:hover{transform:translateY(-2px)}
+
+/* tugmalar va belgilar */
+.zv .btn{border-radius:14px;transition:transform .35s var(--spring),background .2s,box-shadow .2s}
+.zv .btn:not(.ghost):not(.bad){box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.zv .btn.ghost{background:var(--zg2);border:1px solid var(--line)}
+.zv .btn.sm{border-radius:99px}
+.zv .btn:active,.zv .chip:active,.zv .zv-tabs a:active{transform:scale(.96)}
+.zv .badge,.zv .pill{border-radius:99px}
+.zv .input,.zv input:not([type=checkbox]):not([type=radio]),.zv textarea,.zv select{border-radius:14px;background:var(--zg2);transition:box-shadow .25s}
+.zv .input:focus,.zv input:focus,.zv textarea:focus,.zv select:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.zv .muted{color:var(--muted)}
+.zv h2,.zv h3{letter-spacing:-.02em}
+
+/* bo'sh holat */
+.zv .zv-empty,.zv .card>p.muted:only-child{text-align:center;padding:22px 12px}
+
+/* kirish animatsiyasi */
+@keyframes zvin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.zv-view>*,.zv-view>.grid>*{animation:zvin .5s var(--ease) both}
+.zv-view>*:nth-child(2),.zv-view>.grid>*:nth-child(2){animation-delay:.05s}
+.zv-view>*:nth-child(3),.zv-view>.grid>*:nth-child(3){animation-delay:.1s}
+.zv-view>*:nth-child(n+4),.zv-view>.grid>*:nth-child(n+4){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){.zv *,.zv *:before{animation:none!important;transition:none!important}}
+[data-mode=dark] .zv{--zsh:0 10px 30px rgba(0,0,0,.35)}
+[data-mode=dark] .zv-bg i{opacity:.22}
+[data-mode=dark] .zv-tabs a.on{box-shadow:0 2px 10px rgba(0,0,0,.3)}
+@media (max-width:760px){.zv .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.zv .kpis>div b{font-size:22px}.zv-hero{padding:18px;border-radius:24px}.zv-tabs{top:4px}.zv .card{padding:16px}}

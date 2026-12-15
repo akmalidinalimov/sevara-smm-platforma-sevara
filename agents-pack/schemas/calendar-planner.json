@@ -1,0 +1,129 @@
+{
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "topic_n": {
+      "type": "integer"
+     },
+     "date": {
+      "type": "string"
+     },
+     "time": {
+      "type": "string"
+     },
+     "weekday": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "pillar": {
+      "type": "string"
+     },
+     "purpose": {
+      "type": "string"
+     },
+     "deadline": {
+      "type": "string"
+     },
+     "campaign": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "time_reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "topic_n",
+     "date",
+     "time",
+     "weekday",
+     "format",
+     "title",
+     "pillar",
+     "purpose",
+     "deadline",
+     "campaign",
+     "time_reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "weekly_summary": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "week": {
+      "type": "integer"
+     },
+     "posts": {
+      "type": "integer"
+     },
+     "reels": {
+      "type": "integer"
+     },
+     "stories": {
+      "type": "integer"
+     },
+     "focus": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "week",
+     "posts",
+     "reels",
+     "stories",
+     "focus"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "conflicts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "month",
+  "items",
+  "weekly_summary",
+  "conflicts",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "calendar-planner"
+}

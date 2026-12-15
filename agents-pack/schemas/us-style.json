@@ -1,0 +1,306 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "us-style",
+ "type": "object",
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "palette": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "hex": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "hex",
+     "role"
+    ]
+   }
+  },
+  "typography": {
+   "type": "string"
+  },
+  "layout": {
+   "type": "string"
+  },
+  "motion": {
+   "type": "string"
+  },
+  "pacing": {
+   "type": "string"
+  },
+  "subtitles": {
+   "type": "string"
+  },
+  "audio": {
+   "type": "string"
+  },
+  "hook": {
+   "type": "string"
+  },
+  "do": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dont": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "params": {
+   "type": "object",
+   "properties": {
+    "copy": {
+     "type": "object",
+     "properties": {
+      "sub_preset": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "sub_active": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "font_head": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "theme": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "bg": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "text": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "accent": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "zoom": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "pause": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "music": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "sfx": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "grade": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "progress": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      }
+     }
+    },
+    "inspired": {
+     "type": "object",
+     "properties": {
+      "sub_preset": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "sub_active": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "font_head": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "theme": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "bg": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "text": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "accent": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "zoom": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "pause": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "music": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "sfx": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "grade": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "progress": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      }
+     }
+    }
+   },
+   "required": [
+    "copy",
+    "inspired"
+   ]
+  }
+ },
+ "required": [
+  "name",
+  "summary",
+  "palette",
+  "typography",
+  "layout",
+  "motion",
+  "pacing",
+  "subtitles",
+  "audio",
+  "hook",
+  "do",
+  "dont",
+  "params"
+ ]
+}

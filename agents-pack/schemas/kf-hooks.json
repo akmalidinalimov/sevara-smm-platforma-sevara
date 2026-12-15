@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "kf-hooks",
+  "type": "object",
+  "properties": {
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "score",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "best": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "scores",
+    "best",
+    "notes"
+  ],
+  "additionalProperties": false
+}

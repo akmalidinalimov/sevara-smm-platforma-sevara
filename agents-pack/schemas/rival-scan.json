@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rival-scan",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "followers": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "posts_total": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "avg_views": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "lang": {
+      "type": "string"
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "views": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "likes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "comments": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "date": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "title",
+          "views",
+          "likes",
+          "comments",
+          "date",
+          "format",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "followers",
+    "posts_total",
+    "avg_views",
+    "lang",
+    "videos",
+    "notes"
+  ],
+  "additionalProperties": false
+}

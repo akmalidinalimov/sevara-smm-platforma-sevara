@@ -1,0 +1,184 @@
+{
+ "type": "object",
+ "properties": {
+  "ideas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "topic": {
+      "type": "string",
+      "description": "2–5 words"
+     },
+     "series": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "owner series name exactly as in params.series, or null"
+     },
+     "rubric": {
+      "type": "string",
+      "description": "brand rubric key"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "reels",
+       "carousel",
+       "post",
+       "stories"
+      ]
+     },
+     "length": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "short",
+       "medium",
+       "long",
+       null
+      ],
+      "description": "reels: short 15–25 s, medium 30–45 s, long 55–65 s; null for other formats"
+     },
+     "funnel": {
+      "type": "string",
+      "enum": [
+       "attention",
+       "trust",
+       "sale"
+      ]
+     },
+     "cta_type": {
+      "type": "string",
+      "enum": [
+       "save",
+       "share",
+       "dm",
+       "follow",
+       "partner"
+      ]
+     },
+     "audience": {
+      "type": "string"
+     },
+     "signal": {
+      "type": "string"
+     },
+     "about": {
+      "type": "string",
+      "description": "2–3 simple sentences"
+     },
+     "why": {
+      "type": "string"
+     },
+     "plan": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "t": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "t",
+        "text"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "hooks": {
+      "type": "array",
+      "description": "exactly 5: A myth-flip, B shock number, C 'you' problem, D question, E irony; ≤14 words",
+      "items": {
+       "type": "object",
+       "properties": {
+        "key": {
+         "type": "string",
+         "enum": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+         ]
+        },
+        "type": {
+         "type": "string"
+        },
+        "text": {
+         "type": "string",
+         "description": "≤14 words"
+        }
+       },
+       "required": [
+        "key",
+        "type",
+        "text"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "hook_recommended": {
+      "type": "string",
+      "description": "key A–E + one line why"
+     },
+     "season": {
+      "type": "string",
+      "enum": [
+       "qish",
+       "bahor",
+       "yoz",
+       "kuz",
+       "yangi_yil",
+       "navruz",
+       "ramazon",
+       ""
+      ],
+      "description": "optional (mode sources): season the idea belongs to, \"\" = all year"
+     }
+    },
+    "required": [
+     "topic",
+     "series",
+     "rubric",
+     "format",
+     "length",
+     "funnel",
+     "cta_type",
+     "audience",
+     "signal",
+     "about",
+     "why",
+     "plan",
+     "hooks",
+     "hook_recommended"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "required": [
+  "ideas",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false
+}

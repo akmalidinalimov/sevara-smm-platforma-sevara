@@ -1,0 +1,41 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "us-post",
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "caption": {
+   "type": "string"
+  },
+  "hashtags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "hooks": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cta": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "title",
+  "caption",
+  "hashtags",
+  "hooks",
+  "cta"
+ ]
+}

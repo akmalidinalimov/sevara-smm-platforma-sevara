@@ -1,0 +1,187 @@
+{
+ "type": "object",
+ "properties": {
+  "mode": {
+   "type": "string",
+   "enum": [
+    "analyze",
+    "final"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "alt_names": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 3
+  },
+  "summary": {
+   "type": "string"
+  },
+  "essence": {
+   "type": "string"
+  },
+  "segments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t0": {
+      "type": "number"
+     },
+     "t1": {
+      "type": "number"
+     },
+     "what": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t0",
+     "t1",
+     "what"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 3
+  },
+  "aspects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "on": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "value",
+     "on"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 8
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "q": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5
+     }
+    },
+    "required": [
+     "id",
+     "q",
+     "options"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 4
+  },
+  "tips": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 4
+  },
+  "frames": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "type": "number"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "t",
+     "note"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 40
+  },
+  "draft": {
+   "type": "object",
+   "additionalProperties": true
+  },
+  "skill": {
+   "type": "object",
+   "properties": {
+    "when": {
+     "type": "string"
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 8
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 4
+    }
+   },
+   "required": [
+    "when",
+    "steps",
+    "checks"
+   ],
+   "additionalProperties": false
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ },
+ "required": [
+  "mode",
+  "name",
+  "summary",
+  "essence",
+  "aspects",
+  "questions",
+  "frames",
+  "draft",
+  "confidence"
+ ],
+ "additionalProperties": false
+}

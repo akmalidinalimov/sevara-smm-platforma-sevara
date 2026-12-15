@@ -1,0 +1,119 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "hooks",
+  "hook_recommended",
+  "script",
+  "notes",
+  "confidence"
+ ],
+ "properties": {
+  "hooks": {
+   "type": "array",
+   "description": "exactly 5 (A–E) when params.want_hooks, else []",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "key",
+     "type",
+     "text"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ]
+     },
+     "type": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "description": "≤14 words"
+     }
+    }
+   }
+  },
+  "hook_recommended": {
+   "type": "string",
+   "description": "\"B — why\" or \"\""
+  },
+  "script": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "approach",
+    "angle",
+    "blocks",
+    "facts"
+   ],
+   "properties": {
+    "approach": {
+     "type": "string",
+     "description": "story approach in 2–4 Uzbek words; in improve mode: what you improved"
+    },
+    "angle": {
+     "type": "string",
+     "description": "one line: the angle of this version"
+    },
+    "blocks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "t",
+       "name",
+       "voice",
+       "screen"
+      ],
+      "properties": {
+       "t": {
+        "type": "string",
+        "description": "time range, e.g. 0–3 s (carousel: slide number)"
+       },
+       "name": {
+        "type": "string",
+        "description": "block name: hook, muammo, fakt, yechim, chaqiriq…"
+       },
+       "voice": {
+        "type": "string",
+        "description": "spoken text (carousel: slide text) in content_lang"
+       },
+       "screen": {
+        "type": "string",
+        "description": "what is on screen"
+       }
+      }
+     }
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "facts used, each with its source or 'taxmin'"
+    }
+   }
+  },
+  "notes": {
+   "type": "string",
+   "description": "Uzbek, 1 sentence for the owner"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  }
+ }
+}

@@ -1,0 +1,3 @@
+{"run_id":"test_mgr_01","agent":"smm-manager","brand":"sevara-shuhratbekovna","content_lang":"uz","month":"2027-01",
+ "item":null,"previous_version":null,"feedback":null,
+ "params":{"command":"Yanvar rejasini tuz va birinchi haftani tayyorla","state":{"plan_exists":false,"items_by_status":{},"last_report_month":"2026-12","knowledge_updated":"2026-12-05"}},"skills":[]}

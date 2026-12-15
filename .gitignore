@@ -1,0 +1,63 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+/src/generated/prisma
+
+# AI SMM Studio
+/data/
+*.db
+*.db-journal
+/src/generated/
+/agents-pack/output/*
+!/agents-pack/output/.gitkeep
+tests/real/out/
+tests/.zinteg-tick.mts
+# v2.7-port P3: o'rganilgan uslublar (har kompyuterda o'z bazasidan)
+/agents-pack/.claude/skills/learned-*/
+
+# Brend eksport fayli (mijoz ma'lumoti) - git'ga tushmaydi
+brendlar-eksport*.json
+tests/last-run.json
+
+# Sevara ma'lumot paketi (baza + media) - faqat ustoz zipida, git'ga tushmaydi
+/malumot/

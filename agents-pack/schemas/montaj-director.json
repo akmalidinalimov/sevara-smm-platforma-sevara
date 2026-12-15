@@ -1,0 +1,60 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "order": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "clip": {
+      "type": "integer"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "why": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "clip",
+     "start",
+     "end",
+     "why"
+    ],
+    "additionalProperties": false
+   },
+   "maxItems": 40
+  },
+  "transition_s": {
+   "type": "number"
+  },
+  "grade": {
+   "type": "string"
+  },
+  "music_mood": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "title",
+  "summary",
+  "order",
+  "transition_s",
+  "grade",
+  "music_mood"
+ ],
+ "additionalProperties": false
+}

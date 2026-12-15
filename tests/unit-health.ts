@@ -1,0 +1,23 @@
+// D71 / R28: dashboard holat qoidalari
+import { planLevel, profitLevel, debtLevel, expenseLevel, goalLevel, partnerLevel, weekLevel, worst, change } from "../src/lib/health.ts";
+let ok = 0, bad = 0;
+const eq = (n: string, a: unknown, b: unknown) => { const p = JSON.stringify(a) === JSON.stringify(b); p ? ok++ : bad++; console.log(`${p ? "✓" : "✗"} ${n}${p ? "" : ` — ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`}`); };
+eq("reja: 35% ≥ 32.3% → green", planLevel(35, 32.3, 48), "green");
+eq("reja: 20% (12.3 punkt orqada) → yellow", planLevel(20, 32.3, 48), "yellow");
+eq("reja: 0% (32.3 orqada) → red", planLevel(0, 32.3, 48), "red");
+eq("reja yo'q → none", planLevel(null, 30, 0), "none");
+eq("foyda manfiy → red", profitLevel(-1, 5), "red");
+eq("foyda −15% → yellow", profitLevel(100, -15), "yellow");
+eq("foyda −5% → green", profitLevel(100, -5), "green");
+eq("qarz yo'q → green", debtLevel([]), "green");
+eq("qarz 12 kun → yellow", debtLevel([12]), "yellow");
+eq("qarz 31 kun → red", debtLevel([3, 31]), "red");
+eq("xarajat +25% → yellow", expenseLevel(125, 100), "yellow");
+eq("xarajat +20% → green", expenseLevel(120, 100), "green");
+eq("maqsad holatlari", ["ahead", "behind", "late", "past"].map(goalLevel), ["green", "yellow", "red", "none"]);
+eq("follow-up 0/2/3", [0, 2, 3].map(partnerLevel), ["green", "yellow", "red"]);
+eq("hafta: 0 post → yellow; 3/3 → green; 2/3 → yellow", [weekLevel(0, 0), weekLevel(3, 3), weekLevel(3, 2)], ["yellow", "green", "yellow"]);
+eq("umumiy = eng yomoni", worst(["green", "yellow", "none", "red"]), "red");
+eq("o'zgarish %: 110 vs 100 = 10; prev 0 → null", [change(110, 100), change(5, 0)], [10, null]);
+console.log(`\n${ok}/${ok + bad}`);
+process.exit(bad ? 1 : 0);

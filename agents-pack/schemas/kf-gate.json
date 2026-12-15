@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "kf-gate",
+  "type": "object",
+  "properties": {
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "why": {
+      "type": "string"
+    },
+    "new_first": {
+      "type": "string"
+    },
+    "new_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "block": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "shubhali",
+              "xato"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "block",
+          "text",
+          "verdict",
+          "source",
+          "fix"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "score",
+    "why",
+    "new_first",
+    "new_score",
+    "claims",
+    "notes"
+  ],
+  "additionalProperties": false
+}

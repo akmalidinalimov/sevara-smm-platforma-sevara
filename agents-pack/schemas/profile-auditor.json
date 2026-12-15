@@ -1,0 +1,363 @@
+{
+ "type": "object",
+ "properties": {
+  "mode": {
+   "type": "string",
+   "enum": [
+    "full",
+    "positioning"
+   ]
+  },
+  "positioning": {
+   "type": "string",
+   "maxLength": 160
+  },
+  "story": {
+   "type": "object",
+   "properties": {
+    "past": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "turn": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "now": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "past",
+    "turn",
+    "now"
+   ],
+   "additionalProperties": false
+  },
+  "mission": {
+   "type": "string",
+   "maxLength": 200
+  },
+  "scores": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "bio": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      },
+      "avatar": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      },
+      "highlights": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      },
+      "pinned": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      },
+      "grid": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      },
+      "funnel": {
+       "type": "object",
+       "properties": {
+        "score": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "why": {
+         "type": "string",
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "score",
+        "why"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "bio",
+      "avatar",
+      "highlights",
+      "pinned",
+      "grid",
+      "funnel"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "bio_variants": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 150
+     },
+     "cta": {
+      "type": "string",
+      "maxLength": 80
+     }
+    },
+    "required": [
+     "text",
+     "cta"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "highlights": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 15
+     },
+     "content": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "cover": {
+      "type": "string",
+      "maxLength": 150
+     }
+    },
+    "required": [
+     "name",
+     "content",
+     "cover"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 5,
+   "maxItems": 7
+  },
+  "starter_posts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "rubric": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "carousel",
+       "reels",
+       "post"
+      ]
+     },
+     "hook": {
+      "type": "string",
+      "maxLength": 90
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 250
+     },
+     "pin": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "rubric",
+     "format",
+     "hook",
+     "why",
+     "pin"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 9,
+   "maxItems": 9
+  },
+  "rubrics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "share": {
+      "type": "integer"
+     },
+     "offer": {
+      "type": "boolean"
+     },
+     "desc": {
+      "type": "string",
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "share",
+     "offer",
+     "desc"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 7
+  },
+  "risks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "problem": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "fix": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "problem",
+     "why",
+     "fix"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "maxItems": 8
+  },
+  "notes": {
+   "type": "string",
+   "maxLength": 600
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "mode",
+  "positioning",
+  "story",
+  "mission",
+  "scores",
+  "bio_variants",
+  "highlights",
+  "starter_posts",
+  "rubrics",
+  "risks",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "profile-auditor"
+}

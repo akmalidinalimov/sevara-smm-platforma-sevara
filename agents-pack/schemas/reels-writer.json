@@ -1,0 +1,179 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "duration_s": {
+   "type": "number",
+   "minimum": 15,
+   "maximum": 90
+  },
+  "hook": {
+   "type": "object",
+   "properties": {
+    "visual": {
+     "type": "string"
+    },
+    "spoken": {
+     "type": "string"
+    },
+    "on_screen": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "visual",
+    "spoken",
+    "on_screen"
+   ],
+   "additionalProperties": false
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "start_s": {
+      "type": "number"
+     },
+     "end_s": {
+      "type": "number"
+     },
+     "purpose": {
+      "type": "string"
+     },
+     "visual": {
+      "type": "string"
+     },
+     "voiceover": {
+      "type": "string"
+     },
+     "on_screen_text": {
+      "type": "string"
+     },
+     "shot": {
+      "type": "string"
+     },
+     "production": {
+      "type": "string",
+      "enum": [
+       "motion",
+       "filmed"
+      ]
+     },
+     "video_prompt_en": {
+      "type": "string"
+     },
+     "sfx": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "start_s",
+     "end_s",
+     "purpose",
+     "visual",
+     "voiceover",
+     "on_screen_text",
+     "shot",
+     "production",
+     "video_prompt_en",
+     "sfx"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "music": {
+   "type": "string"
+  },
+  "cta": {
+   "type": "string"
+  },
+  "cover": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "image_prompt_en": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "image_prompt_en"
+   ],
+   "additionalProperties": false
+  },
+  "caption_idea": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "production": {
+   "type": "string",
+   "enum": [
+    "motion",
+    "filmed"
+   ]
+  },
+  "shot_list": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "scene",
+     "shot",
+     "props",
+     "notes"
+    ],
+    "properties": {
+     "scene": {
+      "type": "integer"
+     },
+     "shot": {
+      "type": "string"
+     },
+     "props": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "required": [
+  "title",
+  "duration_s",
+  "hook",
+  "scenes",
+  "music",
+  "cta",
+  "cover",
+  "caption_idea",
+  "notes",
+  "confidence",
+  "production",
+  "shot_list"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "reels-writer"
+}

@@ -1,0 +1,60 @@
+{
+  "name": "ai-smm-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "doctor": "node scripts/doctor.mjs",
+    "doctor:quick": "node scripts/doctor.mjs --no-ping",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name init",
+    "setup": "prisma generate && prisma migrate dev --name init && playwright install chromium",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/merriweather": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/pt-serif": "^5.3.1",
+    "@fontsource/raleway": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "ffmpeg-static": "^5.3.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "next": "16.5.1",
+    "onnxruntime-node": "^1.31.1",
+    "pptxgenjs": "^4.0.1",
+    "prisma": "7.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "unpdf": "^3.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "playwright": "^1.65.2",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

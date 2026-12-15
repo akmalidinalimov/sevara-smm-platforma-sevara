@@ -1,0 +1,56 @@
+// Kontent zavodi (v2.4) — umumiy asos: menyu, sahifa, tablar, brend tanlash, sozlama, ichki jadval mantig'i.
+import { chromium } from "playwright";
+const B = process.env.BASE_URL ?? "http://localhost:3100"; const res = []; const ok = (n, c, x = "") => res.push([c ? "PASS" : "FAIL", n, String(x).slice(0, 200)]);
+const D = (await import("better-sqlite3")).default;
+const db = new D(process.env.TEST_DB ?? "data/app.db");
+const brand = (slug) => db.prepare("select * from Brand where slug=?").get(slug);
+
+const br = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const page = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
+const jsErr = []; page.on("pageerror", (e) => jsErr.push(e.message));
+await page.goto(B + "/login"); await page.fill("input[name=login]", "sevara"); await page.fill("input[name=password]", process.env.TEST_PW);
+await page.click("button[type=submit], button:has-text('Kirish')"); await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+
+await page.goto(B + "/dashboard");
+ok("menyuda Kontent zavodi", (await page.locator("nav.nav a[href='/zavod']").count()) === 1);
+ok("eski menyu bandlari joyida", (await page.locator("nav.nav a[href='/yarat']").count()) === 1 && (await page.locator("nav.nav a[href='/hamkorlar']").count()) === 1);
+ok("🤖 yordamchi tugmasi boshqa sahifalarda", await page.locator("[data-testid=assistant-fab]").isVisible());
+await page.click("[data-testid=assistant-fab]"); await page.waitForURL((u) => u.pathname === "/zavod");
+ok("tugma yordamchi tabini ochadi", new URL(page.url()).searchParams.get("tab") === "yordamchi");
+ok("zavod sahifasida tugma yo'q", (await page.locator("[data-testid=assistant-fab]").count()) === 0);
+await page.goto(B + "/zavod");
+ok("sahifa ochildi", (await page.locator("h1").textContent()).includes("Kontent zavodi"));
+ok("2 brend tanlovi", (await page.locator("[data-testid=zavod-brand]").count()) >= 2);
+ok("standart brend Sevara", (await page.locator(".chip.on").textContent()).includes("Sevara"));
+ok("Sozlama tabi bor", (await page.locator("[data-testid=zavod-tabs] a", { hasText: "Sozlama" }).count()) === 1);
+await page.goto(B + "/zavod?brand=greenleaf&tab=sozlama");
+ok("Greenleaf tanlandi", (await page.locator(".chip.on").textContent()).includes("Greenleaf"));
+ok("sozlama formasi", await page.locator("[data-testid=zavod-settings]").isVisible());
+await page.fill("[data-testid=set-target]", "5"); await page.click("[data-testid=set-save]");
+await page.waitForSelector("[data-testid=set-msg]");
+ok("noto'g'ri maqsad rad etildi", (await page.textContent("[data-testid=set-msg]")).includes("10–200"));
+await page.fill("[data-testid=set-target]", "60"); await page.uncheck("[data-testid=set-enabled]"); await page.click("[data-testid=set-save]");
+await page.waitForFunction(() => document.querySelector("[data-testid=set-msg]")?.textContent?.includes("Saqlandi"));
+const gl = brand("greenleaf");
+const s = db.prepare("select * from CfSetting where brandId=?").get(gl.id);
+ok("sozlama bazaga yozildi", s && s.bankTarget === 60 && s.enabled === 0);
+await page.reload();
+ok("o'chirilgan ogohlantirish", await page.locator("[data-testid=zavod-off]").isVisible());
+await page.check("[data-testid=set-enabled]"); await page.fill("[data-testid=set-target]", "50"); await page.click("[data-testid=set-save]");
+await page.waitForFunction(() => document.querySelector("[data-testid=set-msg]")?.textContent?.includes("Saqlandi"));
+ok("qayta yoqildi", db.prepare("select enabled from CfSetting where brandId=?").get(gl.id).enabled === 1);
+ok("jurnalga yozildi", db.prepare("select count(*) c from AuditLog where action='zavod_setting'").get().c >= 2);
+// Content Lab bilan bog'lash (12–13-band)
+const lab = page.locator("[data-testid=lab-skills-on]");
+ok("Content Lab bog'lash standart yoqiq", await lab.isChecked());
+await lab.uncheck(); await page.waitForTimeout(1500);
+ok("o'chirildi va jurnalda", db.prepare("select detail from AuditLog where action='zavod_lab_skills' order by id desc").get()?.detail === "off");
+await page.reload(); ok("o'chiq holat saqlandi", !(await page.locator("[data-testid=lab-skills-on]").isChecked()));
+await page.locator("[data-testid=lab-skills-on]").check(); await page.waitForTimeout(1500);
+ok("qayta yoqildi", db.prepare("select detail from AuditLog where action='zavod_lab_skills' order by id desc").get()?.detail === "on");
+await page.setViewportSize({ width: 390, height: 844 }); await page.goto(B + "/zavod?tab=sozlama");
+ok("telefonda surishsiz", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+ok("JS xatosiz", jsErr.length === 0, jsErr.join(" | "));
+await br.close();
+for (const r of res) console.log(r.join(" | "));
+console.log(`${res.filter((r) => r[0] === "PASS").length}/${res.length} o'tdi`);

@@ -1,0 +1,1115 @@
+[
+ {
+  "id": "kino-kollaj",
+  "name": "Kino kollaj",
+  "desc": "Kino grade, qizil siluet flash, bosh atrofida qo'lyozma so'zlar, kesma kollaj B-roll.",
+  "rules": "1) 0,0 s: spiker siluetini qizil #B01010 bilan 0,3 s flash. 2) Kalit so'zlar oq qo'lyozma (Caveat), bosh atrofida egri yo'lda, asosiy so'z qizil. 3) Har 2–3 s kesma kollaj B-roll qiya kartada, qizil yirtiq qog'oz qatlami. 4) Grade kino: iliq to'q soyalar, grain. 5) Shot 1,2–1,8 s. 6) CTA: kichik oq matn + kursiv so'z.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.3,
+   "music": "dramatic",
+   "music_vol": 0.14,
+   "sfx_level": 0.6,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat SemiBold",
+   "size": 44,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.55,
+   "words": 2,
+   "pos": "orta",
+   "kw_scale": 2.2,
+   "rest_scale": 0.8,
+   "kw_font": "Caveat",
+   "kw_color": "#D01818",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "",
+   "kw_glow": "",
+   "emph_font": "Caveat",
+   "emph_scale": 1.8,
+   "emph_color": "#FFFFFF"
+  },
+  "cards": null,
+  "fx": {
+   "words": {
+    "every_s": 2.6,
+    "font": "Caveat",
+    "size": 170,
+    "color": "#E0303A",
+    "y": 0.15,
+    "upper": false,
+    "dur": 1.5,
+    "anim": "type"
+   },
+   "poster": {
+    "every_s": 8,
+    "first_s": 4,
+    "dur": 2.4,
+    "font": "Barlow Condensed",
+    "size": 110,
+    "rot": 50
+   },
+   "broll": {
+    "every_s": 7,
+    "dur": 2.2
+   }
+  }
+ },
+ {
+  "id": "shisha-arka",
+  "name": "Shisha arka",
+  "desc": "Och studiya, spiker ortida qizil kursiv so'z, telefon-karta yelpig'ichi, Liquid Glass arka.",
+  "rules": "1) Hook 0–0,5 s keng plan, 0,5 s da qizil #C0282D qalin kursiv kalit so'z spiker ORTIDA. 2) 2,0 s: 3 qiya telefon-karta yelpig'ichi tepadan. 3) Kalit fikrda spiker ustida arka shisha panel (blur, oq chegara). 4) Shot o'rtacha 1 s, tutorial/ekran qismida 2–4 s. 5) Subtitr kichik qora, past; kalit so'z qizil kursiv katta. 6) Yakun: ulkan qizil sarlavha + CTA ikonkasi.",
+  "params": {
+   "sub_pos": "past",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "yorqin",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.3,
+   "music": "corporate",
+   "music_vol": 0.12,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 46,
+   "upper": false,
+   "color": "#1A1A1A",
+   "active": "#1A1A1A",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.55,
+   "words": 3,
+   "pos": "past",
+   "kw_scale": 2.6,
+   "rest_scale": 0.8,
+   "kw_font": "Montserrat",
+   "kw_color": "#C0282D",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "",
+   "kw_glow": "",
+   "emph_font": "Playfair Display",
+   "emph_scale": 1.3,
+   "emph_color": "#1A1A1A"
+  },
+  "cards": null,
+  "fx": {
+   "words": {
+    "every_s": 2.4,
+    "behind": true,
+    "font": "Playfair Display",
+    "size": 260,
+    "color": "#E0302E",
+    "y": 0.3,
+    "upper": false,
+    "dur": 1.5,
+    "anim": "pop"
+   },
+   "glass": {
+    "every_s": 12,
+    "first_s": 6,
+    "dur": 2.6,
+    "tint": "#FFFFFF",
+    "tint_a": 0.2,
+    "accent": "#E0302E",
+    "title_color": "#1A1A1A"
+   }
+  }
+ },
+ {
+  "id": "bordo-plakat",
+  "name": "Bordo plakat",
+  "desc": "Bordo yumaloq panel, ulkan condensed so‘z, 1–5 rozetka, multfilm B-roll, kichik past subtitr.",
+  "rules": "1) Hook 0–1,75 s: halftone nuqtali fon, bordo #8B1A2B yumaloq panel o‘sib chiqadi, ichida ulkan condensed so‘z 80 px (harf-harf glitch), burilgan oq 'uchun' -12°, 3 qizil neon diagonal chiziq. 2) 1,75 s panel lentaga qisqaradi, so‘z har 0,5 s da blur bilan almashadi. 3) 'N ODAT' blok kartasi 4 s da; har qadam boshida bordo rozetka 1–5 (44–56 px). 4) Har qadamga 2–4 s 3D-multfilm B-roll + ulkan oq condensed matn pastki ½ da. 5) Past subtitr: oq lowercase Inter Medium 20–30 px y 0,63, 1–2 so‘z. 6) Bitta qora-oq epizod va qizil plashka ('ISHONMASINI!'). 7) Yakun: serif 'Obuna bo‘ling!' + logo-karta. 8) SFX: whoosh+impact; musiqa -18 dB.",
+  "params": {
+   "sub_pos": "past",
+   "hook_style": "plashka",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.3,
+   "music": "dramatic",
+   "music_vol": 0.12,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 30,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 2,
+   "pos": "past",
+   "kw_scale": 2.5,
+   "rest_scale": 0.8,
+   "kw_font": "Bebas Neue",
+   "kw_color": "#FFFFFF",
+   "kw_upper": true,
+   "anim": "fade",
+   "karaoke": false,
+   "kw_box": "#8B1A2B",
+   "kw_glow": "",
+   "emph_font": "Playfair Display",
+   "emph_scale": 1.3,
+   "emph_color": "#FFFFFF",
+   "kw_shape": "plashka"
+  },
+  "cards": {
+   "style": "badge",
+   "font": "Bebas Neue",
+   "color": "#FFFFFF",
+   "size": 240,
+   "bg": "#8B1A2B",
+   "sub_color": "#FFFFFF",
+   "every_s": 14,
+   "dur": 2.4,
+   "what": "Qadam raqami bordo rozetka (1–5) va '5 ODAT' blok kartasi bo‘ladi"
+  },
+  "fx": {
+   "words": {
+    "every_s": 4.5,
+    "behind": true,
+    "font": "Bebas Neue",
+    "size": 260,
+    "color": "#FFFFFF",
+    "y": 0.17,
+    "dur": 2,
+    "panel": "#8E1B2E",
+    "anim": "rise"
+   },
+   "badge": {
+    "bg": "#8E1B2E",
+    "color": "#FFFFFF",
+    "size": 300,
+    "dur": 2.2
+   },
+   "broll": {
+    "every_s": 10,
+    "dur": 3
+   }
+  }
+ },
+ {
+  "id": "magenta-maslahat",
+  "name": "Magenta maslahat",
+  "desc": "Magenta tegli #1/#2/#3 maslahatlar, ulkan oq so‘z, ? plashkalar, mavzuga mos B-roll.",
+  "rules": "1) Hook 0–2,25 s: ulkan oq kalit so‘z (70 px) pushti neon glow bilan chapdan kiradi; 2 s da yaqin plan; magenta #D93BFF '? savol' plashka. 2) Har maslahat boshida '#N maslahat' magenta tegi (oq 20 px) + ulkan sarlavha so‘zi (condensed qizil-oq gradient 60–70 px). 3) Gap bo‘lagi: 1 ulkan so‘z (60–95 px) + 1 kichik izoh (26 px). 4) Har 4–6 s da 1–3 s B-roll (shifokor, juftlik, shahar). 5) Kamera 100/140/180/220%, har 2–4 s hard cut. 6) Kalit so‘z magenta neon gradient yoki oq plashka (qora matn). 7) Oxirida avatar-obuna kartasi va qora logo-karta. 8) SFX: plashka pop, B-rollda whoosh; musiqa -20 dB.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "oq",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.2,
+   "music": "energetic",
+   "music_vol": 0.1,
+   "sfx_level": 0.55,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 56,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 2.2,
+   "rest_scale": 0.55,
+   "kw_font": "Inter",
+   "kw_color": "#FFFFFF",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "#D93BFF",
+   "kw_glow": "#FF4D6D",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": "",
+   "kw_shape": "pill"
+  },
+  "cards": {
+   "style": "badge",
+   "font": "Bebas Neue",
+   "color": "#FFFFFF",
+   "size": 200,
+   "bg": "#D93BFF",
+   "sub_color": "#FFFFFF",
+   "every_s": 12,
+   "dur": 2,
+   "what": "Maslahat raqami '#N maslahat' magenta teg + ulkan sarlavha so‘zi bo‘ladi"
+  },
+  "fx": {
+   "words": {
+    "every_s": 2.3,
+    "font": "Montserrat",
+    "size": 230,
+    "color": "#FFFFFF",
+    "y": 0.57,
+    "upper": false,
+    "dur": 1.4,
+    "anim": "pop"
+   },
+   "badge": {
+    "bg": "#C43BD6",
+    "color": "#FFFFFF",
+    "size": 120,
+    "dur": 2.4
+   },
+   "broll": {
+    "every_s": 9,
+    "dur": 1.8
+   }
+  }
+ },
+ {
+  "id": "retro-xp-hikoya",
+  "name": "Retro XP hikoya",
+  "desc": "Retro XP sahnalar, ghost 1-2-3 raqamlar, lime tabletkalar va ulkan condensed raqam.",
+  "rules": "1) Hook: ulkan outline condensed so‘z (220 px) + 3 lime tabletka qatlami, 1,75 s da ekstremal yaqin + raqam o‘sishi ($200→$4000, 170 px). 2) Har qadam boshida ghost raqam (400 px, 25%) + retro AI-sahna (CRT, Bliss, lime papkalar) 3–6 s. 3) Spiker kadri 3–5 s, masshtab 100/140/180/220%, push-in +12%. 4) Subtitr 3 o‘lcham aralash: 24 / 44 / 120 px; kalit lime plashka (qora matn). 5) Echo-iz (outline 4 qator) urg‘u so‘zda. 6) UI elementlar: kursor-qo‘l, System message dialogi, kulrang tugmalar. 7) Oxirida obuna kartasi + qora logo-karta. 8) SFX: klik, ding, swoosh; musiqa retro -20 dB.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "kontur",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.2,
+   "music": "energetic",
+   "music_vol": 0.1,
+   "sfx_level": 0.65,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 44,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 2.4,
+   "rest_scale": 0.6,
+   "kw_font": "Oswald",
+   "kw_color": "#FFFFFF",
+   "kw_upper": true,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "#B6F23A",
+   "kw_glow": "",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": "",
+   "kw_shape": "pill"
+  },
+  "cards": {
+   "style": "ghost",
+   "font": "Oswald",
+   "color": "#FFFFFF",
+   "size": 260,
+   "bg": "",
+   "sub_color": "#B6F23A",
+   "every_s": 8,
+   "dur": 2.2,
+   "what": "Qadam raqami ghost (1/2/3) va natija raqami ($4000) ulkan condensed bo‘ladi"
+  },
+  "fx": {
+   "words": {
+    "every_s": 3,
+    "behind": true,
+    "font": "Barlow Condensed",
+    "size": 380,
+    "color": "#B6F23A",
+    "y": 0.3,
+    "dur": 1.6,
+    "anim": "rise"
+   },
+   "glass": {
+    "every_s": 15,
+    "first_s": 9,
+    "dur": 2.6,
+    "tint": "#FFFFFF",
+    "tint_a": 0.18,
+    "accent": "#B6F23A"
+   },
+   "badge": {
+    "bg": "none",
+    "color": "#FFFFFF",
+    "size": 420,
+    "dur": 2
+   },
+   "broll": {
+    "every_s": 7,
+    "dur": 2.4
+   }
+  }
+ },
+ {
+  "id": "lime-tabletka",
+  "name": "Lime tabletka",
+  "desc": "Lime tabletka + kursiv serif urg‘u, qalin oq grotesk matn, iOS chat/vidjet UI.",
+  "rules": "1) Hook 0–2,75 s: lime #B6F23A tabletka (radius 999, kursiv serif) + ulkan oq kalit so‘z 68 px glow; lime halqa va 8 piksel-blok burst. 2) Matn so‘z-so‘z 2–3 qator, oddiy so‘z 36–48 px oq qalin, kalit 55–68 px; blokda bitta tabletka. 3) Kamera: keng 100%, o‘rta 140%, yaqin 180%, har 4–6 s da hard cut. 4) 10–25 s oralig‘ida iOS UI qistirma (vidjet, chat pufagi lime/kulrang). 5) Matn bloki chiqishda chapga push-out 0,3 s. 6) Oxirida avatar-obuna kartasi va qora logo-karta 3 s. 7) SFX: tabletkada pop, chatda send-swoosh; musiqa -20 dB.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "plashka",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.25,
+   "music": "lofi",
+   "music_vol": 0.1,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 52,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 4,
+   "pos": "orta",
+   "kw_scale": 1.5,
+   "rest_scale": 0.8,
+   "kw_font": "Playfair Display",
+   "kw_color": "#1E3B00",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "#B6F23A",
+   "kw_glow": "#B6F23A",
+   "emph_font": "Playfair Display",
+   "emph_scale": 1.2,
+   "emph_color": "#FFFFFF",
+   "kw_shape": "pill"
+  },
+  "cards": null,
+  "fx": {
+   "words": {
+    "every_s": 2.4,
+    "font": "Montserrat",
+    "size": 220,
+    "color": "#FFFFFF",
+    "y": 0.58,
+    "upper": false,
+    "dur": 1.4,
+    "anim": "pop"
+   },
+   "glass": {
+    "every_s": 14,
+    "first_s": 7,
+    "dur": 2.8,
+    "tint": "#B6F23A",
+    "tint_a": 0.78,
+    "accent": "#FFFFFF",
+    "title_color": "#1D2A08"
+   },
+   "broll": {
+    "every_s": 18,
+    "dur": 2.6
+   }
+  }
+ },
+ {
+  "id": "binafsha-dars",
+  "name": "Binafsha dars",
+  "desc": "Gorizontal dars: amber sarlavha, shisha ro‘yxat-karta, binafsha illyustratsiya, karaoke subtitr.",
+  "rules": "1) Format 16:9. Har g‘oyaga bitta sahna 7–8 s. 2) Sarlavha tepada-chapda amber #F5B335 Oswald Bold 52 px UPPERCASE + ingichka sariq chiziq. 3) Chapda shaffof shisha karta (blur 16, yumaloq 10), 3–4 band, bandlar 0,5 s oraliqda kiradi. 4) Pastda subtitr Montserrat Bold oq, kalit so‘z amber karaoke, y 0,87. 5) Orqa fon binafsha-amber AI illyustratsiya, sekin push-in +7%. 6) Sahna orasida dip-to-black 0,5–1 s. 7) SFX: boom o‘tishda, tick kartada; musiqa kinematik -18 dB.",
+  "params": {
+   "sub_pos": "past",
+   "hook_style": "sariq",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.4,
+   "music": "dramatic",
+   "music_vol": 0.14,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat",
+   "size": 44,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#F5B335",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.4,
+   "words": 7,
+   "pos": "past",
+   "kw_scale": 1,
+   "rest_scale": 1,
+   "kw_font": "Montserrat",
+   "kw_color": "#F5B335",
+   "kw_upper": false,
+   "anim": "none",
+   "karaoke": true,
+   "kw_box": "",
+   "kw_glow": "",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": ""
+  },
+  "cards": {
+   "style": "title",
+   "font": "Oswald",
+   "color": "#F5B335",
+   "size": 130,
+   "bg": "",
+   "sub_color": "#FFFFFF",
+   "every_s": 8,
+   "dur": 4,
+   "what": "Har g‘oya sarlavha (amber condensed UPPERCASE) + 4 bandli shisha karta bilan sahna bo‘ladi"
+  },
+  "fx": {
+   "words": {
+    "every_s": 6,
+    "font": "Barlow Condensed",
+    "size": 150,
+    "color": "#F5A623",
+    "y": 0.1,
+    "upper": true,
+    "dur": 2.2,
+    "anim": "type"
+   },
+   "glass": {
+    "every_s": 10,
+    "first_s": 4,
+    "dur": 3.2,
+    "tint": "#FFFFFF",
+    "tint_a": 0.12,
+    "accent": "#F5A623",
+    "title_color": "#F5A623"
+   },
+   "broll": {
+    "every_s": 8,
+    "dur": 3
+   }
+  }
+ },
+ {
+  "id": "podkast-nuri",
+  "name": "Podkast nuri",
+  "desc": "Podkast: amber glow subtitr, ulkan condensed kalit va bej kollaj qistirmalar.",
+  "rules": "1) Yaqin plan 130–160%, mikrofon kadrda, sekin push-in +5%. 2) Subtitr 2 qator: 1-qator amber #F6B21A glow 46 px, 2-qator oq 40 px, ko‘krak ustida y 0,55. 3) Kalit ibora ulkan condensed amber #F4C020 70 px + sariq glow. 4) 2,75 s da hard cut: bej #E8DCC8 qog‘oz kollaj poster (oq-qora rasm, ulkan condensed matn, sariq offset) 2–3 s. 5) Har 10–15 s da yana bitta qistirma (ustun, zinapoya, qog‘oz). 6) Hissiy pauzada subtitr yo‘q. 7) Qistirma kirishida paper-slide SFX; musiqa lo‘-fi -20 dB.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "sariq",
+   "label_style": "accent",
+   "grade": "issiq",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.35,
+   "music": "lofi",
+   "music_vol": 0.1,
+   "sfx_level": 0.4,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat",
+   "size": 44,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#F6B21A",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 1.6,
+   "rest_scale": 0.9,
+   "kw_font": "Oswald",
+   "kw_color": "#F6B21A",
+   "kw_upper": true,
+   "anim": "fade",
+   "karaoke": false,
+   "kw_box": "",
+   "kw_glow": "#F6B21A",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": ""
+  },
+  "cards": null,
+  "fx": {
+   "words": {
+    "every_s": 2,
+    "font": "Montserrat",
+    "size": 190,
+    "color": "#FFC83D",
+    "glow": "#FF9F1A",
+    "y": 0.58,
+    "upper": false,
+    "dur": 1.3,
+    "anim": "blur"
+   },
+   "poster": {
+    "every_s": 14,
+    "first_s": 5,
+    "dur": 2.6,
+    "bg": "#E8DFD3",
+    "font": "Barlow Condensed",
+    "size": 150,
+    "rot": 60
+   },
+   "broll": {
+    "every_s": 12,
+    "dur": 2.6
+   }
+  }
+ },
+ {
+  "id": "bordo-shisha",
+  "name": "Bordo shisha",
+  "desc": "Bordo plashka, ulkan oq kalit so‘z, 1–2–3 raqam va oq shisha UI kartalar.",
+  "rules": "1) Hook 0–2,75 s: keng plan, 3 qatlamli subtitr (kichik oq 42 px + kalit ulkan 105 px ExtraBold + bordo #9B2D42 plashka). 2) 2,75 s: profil skrinshoti isbot 2 s, '50 ming' marker. 3) Har qadamda bordo kvadrat raqam (70 px) chap-tepada, qadam oxirigacha. 4) Subtitr bloki so‘z-so‘z yig‘iladi, y 0,55–0,75, oddiy so‘z 38–46 px, kalit 90–105 px. 5) Har 6–10 s da oq-pushti shisha UI sahna 2–3 s (3D burilgan karta, davra/chiziq grafik, qidiruv satri). 6) Plan har 3–6 s almashadi (100%/130%). 7) Oxirida obuna kartasi + 'rahmat!'. 8) Karta kirishida pop, shisha sahnada whoosh; musiqa -20 dB.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "plashka",
+   "label_style": "accent",
+   "grade": "premium",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.25,
+   "music": "corporate",
+   "music_vol": 0.1,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Manrope",
+   "size": 44,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 4,
+   "pos": "orta",
+   "kw_scale": 2.4,
+   "rest_scale": 0.85,
+   "kw_font": "Manrope",
+   "kw_color": "#FFFFFF",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "#9B2D42",
+   "kw_glow": "",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": "",
+   "kw_shape": "plashka"
+  },
+  "cards": {
+   "style": "badge",
+   "font": "Manrope",
+   "color": "#FFFFFF",
+   "size": 120,
+   "bg": "#9B2D42",
+   "sub_color": "#FFFFFF",
+   "every_s": 8,
+   "dur": 2.2,
+   "what": "Qadam raqami bordo kvadrat-plashka (1/2/3) chap-tepada; statistika shisha kartada"
+  },
+  "fx": {
+   "words": {
+    "every_s": 2.6,
+    "font": "Montserrat",
+    "size": 200,
+    "color": "#FFFFFF",
+    "y": 0.57,
+    "upper": false,
+    "dur": 1.5,
+    "anim": "rise"
+   },
+   "glass": {
+    "every_s": 12,
+    "first_s": 8,
+    "dur": 2.8,
+    "tint": "#FFFFFF",
+    "tint_a": 0.24,
+    "accent": "#8E1B2E",
+    "title_color": "#FFFFFF"
+   },
+   "badge": {
+    "bg": "#8E1B2E",
+    "color": "#FFFFFF",
+    "size": 190,
+    "dur": 3
+   },
+   "broll": {
+    "every_s": 10,
+    "dur": 2.6
+   }
+  }
+ },
+ {
+  "id": "lime-kinetika",
+  "name": "Lime kinetika",
+  "desc": "Qizil kostyum, ulkan oq kinetik so‘z, lime plashka, Instagram UI va B-roll bilan 2 s ritm.",
+  "rules": "1) 0–1,25 s: yaqin plan 180%, ulkan oq kalit so‘z (170 px) + tutqichli ramkada kichik so‘z yoziladi, 3 lime nuqta; 1,25 s da keng planga hard cut. 2) Har 2 s da kesim: spiker 3–6 s dan oshmasin, orasida 1–2,5 s B-roll. 3) Kalit so‘z har 2–3 s da: ulkan oq qalin grotesk 130–200 px yoki lime #D4F23C plashka (glow); bog‘lovchilar Light. 4) 8–14 s da bitta UI grafika: Instagram so‘rovnoma (sariq #F2C511 plashka + oq variantlar) yoki gazeta maket. 5) O‘ng-tepada doimiy Instagram ikonka + @nom (13 px). 6) Profil-kartalar (yumaloq burchak) o‘ng yelkadan 0,3 s da, lime glow bilan kirib oddiylashadi. 7) Oxirida obuna kartasi (avatar + ko‘k tugma), «10 yozib qoldiring» CTA va 37 s dan qorong‘i logo 3 s. 8) Har grafikada woosh/pop; musiqa -18 dB past fon.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "oq",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.2,
+   "music": "energetic",
+   "music_vol": 0.1,
+   "sfx_level": 0.6,
+   "progress": false
+  },
+  "caption": {
+   "font": "Inter",
+   "size": 64,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0.5,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 2.6,
+   "rest_scale": 0.9,
+   "kw_font": "Inter",
+   "kw_color": "#D4F23C",
+   "kw_upper": true,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_box": "",
+   "kw_glow": "#D4F23C",
+   "emph_font": "",
+   "emph_scale": 1.8,
+   "emph_color": ""
+  },
+  "cards": {
+   "font": "Inter",
+   "color": "#FFFFFF",
+   "size": 200,
+   "bg": "",
+   "sub_color": "#D4F23C",
+   "every_s": 6,
+   "dur": 1.8,
+   "what": "Nutqdagi asosiy raqam yoki toifa yumaloq burchakli karta/ulkan raqam (10, SHIFOKOR) bo‘lib chiqadi"
+  },
+  "fx": {
+   "words": {
+    "every_s": 2.2,
+    "behind": true,
+    "font": "Montserrat",
+    "size": 340,
+    "color": "#FFFFFF",
+    "y": 0.26,
+    "dur": 1.4,
+    "anim": "pop"
+   },
+   "glass": {
+    "every_s": 13,
+    "first_s": 7,
+    "dur": 2.6,
+    "tint": "#FFFFFF",
+    "tint_a": 0.16,
+    "accent": "#B6F23A"
+   },
+   "broll": {
+    "every_s": 8,
+    "dur": 1.6
+   }
+  }
+ },
+ {
+  "id": "zaytun-qatlam",
+  "name": "Zaytun qatlam",
+  "desc": "Zaytun-oltin ulkan kalit so‘z spiker boshi ortida, ingichka oq kichik so‘zlar, konturli ghost hook, oltin chiziqli ikonkalar, 3,7 s jump-cut, CTA punch-in",
+  "rules": "1) Har 1,2–1,5 s da 1 kalit so‘z: Montserrat ExtraBold, kichik harf, ~190 px (1080), zaytun gradient #CFC640→#9E9A22 (o‘rtasi #BDB52E), 20% i oq-kumush (his so‘zlari), kichik so‘zdan ×3,6. 2) Kichik so‘zlar: Montserrat Light ~50 px oq, kontursiz, kalit so‘z burchagiga yopishgan, ekranda 2–4 so‘z, fade+blur-in 0,2 s. 3) Bosh balandligidagi kalit so‘zlarning ~50% i segmentatsiya bilan spiker ortida. 4) Hook 0–3 s: plashka yo‘q. 0,25 s da ulkan so‘z, 0,5 s da KATTA konturli ghost (oq 2 px, 35%, ~150 px), 1,5 s da KATTA urg‘u (SIZ). 5) Ro‘yxat bandlarida oltin chiziqli ikonka #C9B23A ~110 px, pop 0,2 s, 1–1,5 s turadi, jami ~4 ta. 6) Jump-cut har 3–4,5 s, hard cut + whoosh, har kesimda joy/plan almashadi, pauza ≤0,25 s. 7) Shot ichida 3–5% sekin push-in. CTA (oxirgi 4–5 s) da +12% punch-in, keyin yaqin plan, har so‘zda pop. 8) SFX ~16 ta / 26 s: kesimda whoosh, ikonka/kalit so‘zda pop, daraja 0,45. 9) Musiqa korporativ 0,10, grade issiq, to‘yinganlik past.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "issiq",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.25,
+   "music": "corporate",
+   "music_vol": 0.1,
+   "sfx_level": 0.45,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat Light",
+   "size": 52,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 3.2,
+   "rest_scale": 1,
+   "kw_font": "",
+   "kw_color": "#BDB52E",
+   "kw_upper": false,
+   "anim": "fade",
+   "karaoke": false,
+   "kw_box": "",
+   "kw_glow": "",
+   "emph_font": "",
+   "emph_scale": 2.2,
+   "emph_color": "#E8EAEC"
+  },
+  "cards": null,
+  "fx": {
+   "words": {
+    "every_s": 1.6,
+    "behind": true,
+    "font": "Montserrat",
+    "size": 250,
+    "color": "#C9B037",
+    "y": 0.33,
+    "upper": false,
+    "dur": 1.3,
+    "anim": "pop"
+   }
+  }
+ },
+ {
+  "id": "aylanma-poster",
+  "name": "Aylanma poster",
+  "desc": "Oltin skript hook (2,6 s), keyin hard cut va yashil motion-sahna: har foiz 3D aylanuvchi laym poster-karta va woosh bilan chiqadi.",
+  "rules": "1) Hook ≤2,6 s: spiker, issiq kino rang, pastki 40% qora vinyetka, push-in 100→115%, punch yo‘q. 2) Hook subtitri 2–4 so‘z, y=0,65: oddiy so‘z Oswald 66 px #F3E3B0, kalit so‘z Playfair Display italic 2,3× oltin #E0B040 + soya, har so‘z 0,2 s fade; 0,35 s da riser. 3) 2,6 s da hard cut, keyin oxirigacha to‘liq ekranli yashil radial gradient sahna va spiker ovozi, ikki burchakda diagonal ob’ekt doim suzadi. 4) Sarlavha typewriter ≈12 belgi/s, kulrang 55 px, oxirgi so‘z yashil skript ~170 px. 5) Nutqdagi har raqam alohida laym #86E83A karta: eni 77%, -3° qiya, foiz 280 px #4FB81C 0,6 s fade, 3 ta oq-qora odam, oq skript yorliq 130 px; raqamdan 0,4 s oldin ochiladi. 6) Kartalar orasida 3D flip (Y o‘qi, 0,4 s) + woosh, foiz o‘rnashganda yumshoq zarba; ~8 SFX / 18 s, daraja 0,6. 7) Oxirgi karta eng uzun (~3,7 s), xulosa so‘zi qizil-to‘q sariq #E5532A, yakuniy zarba. 8) Musiqa luxury, vol 0,10, jimlik yo‘q, oxirgi 1 s da so‘nadi.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.3,
+   "music": "luxury",
+   "music_vol": 0.1,
+   "sfx_level": 0.6,
+   "progress": false
+  },
+  "caption": {
+   "font": "Oswald",
+   "size": 66,
+   "upper": false,
+   "color": "#F3E3B0",
+   "active": "#F3E3B0",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 2.3,
+   "rest_scale": 0.9,
+   "kw_font": "Playfair Display",
+   "kw_color": "#E0B040",
+   "kw_upper": false,
+   "anim": "fade",
+   "karaoke": false
+  },
+  "cards": {
+   "font": "Montserrat",
+   "color": "#4FB81C",
+   "size": 280,
+   "every_s": 3,
+   "dur": 2.8,
+   "what": "Nutqdagi har foiz yoki raqam laym #86E83A poster-karta bo‘ladi (eni 77%, -3° qiya). Tepada qalin Montserrat 280 px #4FB81C foiz 0,6 s da xiralikdan chiqadi, o‘rtada 3 ta oq-qora kesilgan odam (boshlar"
+  },
+  "fx": {
+   "words": {
+    "every_s": 9,
+    "font": "Playfair Display",
+    "size": 170,
+    "color": "#F4C95D",
+    "glow": "#C9962B",
+    "y": 0.62,
+    "upper": false,
+    "dur": 1.2,
+    "anim": "blur"
+   },
+   "poster": {
+    "every_s": 3.2,
+    "first_s": 2.6,
+    "dur": 2.8,
+    "bg": "#7CF03A",
+    "font": "Playfair Display",
+    "size": 120,
+    "rot": 85
+   }
+  }
+ },
+ {
+  "id": "yashil-sanoq",
+  "name": "Yashil sanoq",
+  "desc": "Ro‘yxat-tutorial: ulkan laym raqam, 1—2—3 qadam chizig‘i, 3D qiya telefon demo, piramida subtitr, qorong‘i kino rang.",
+  "rules": "1) 0–2,3 s: raqam 300 px laym gradient + 3 qavatli sarlavha (30/62/30 px) + 2 ta 3D shisha ikonka glow bilan; 2,27 s da punch +12%. 2) 3,2 s: yaqin plan 1,6× + «saqlab qo‘ying» va bookmark, 1,9 s. 3) Har «birinchi/ikkinchi/uchinchi» so‘zida: whoosh + flare 0,5 s + qadam chizig‘i (y 0,11, 56 px) + raqam kartasi 300 px + 2 s dan so‘ng Trick belgisi 150 px. 4) Spiker subtitri: so‘zma-so‘z yig‘iladi, oq 30 px, kalit ibora laym #C6F432 60 px ExtraBold, gapda 1 ta. 5) Ekran demo: 3D telefon 70% kenglik, 8–12° qiya, pastdan 0,4 s; tepada oq 52 px sarlavha, 2–4 so‘z, har 0,8–1,5 s da blur-fade 0,2 s. 6) Bosiladigan joyda laym 4 px ramka + pop. 7) Telefonda har 3 s da +5–8% zoom yoki burilish. 8) Shot 1–12 s, o‘rtacha 3,9 s, jimlik 0,2 s dan oshmaydi. 9) SFX: har kesimda whoosh, har grafikada pop, skrinshotda shutter. 10) Oxirgi 2 s: laym «follow qiling» 80 px + shisha profil-pill y 0,83.",
+  "params": {
+   "sub_pos": "tepa",
+   "hook_style": "sariq",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.2,
+   "music": "energetic",
+   "music_vol": 0.12,
+   "sfx_level": 0.5,
+   "progress": true
+  },
+  "caption": {
+   "font": "Montserrat",
+   "size": 52,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0,
+   "words": 3,
+   "pos": "tepa",
+   "kw_scale": 1.15,
+   "rest_scale": 0.58,
+   "kw_font": "Montserrat",
+   "kw_color": "#C6F432",
+   "kw_upper": false,
+   "anim": "fade",
+   "karaoke": false
+  },
+  "cards": {
+   "font": "Unbounded",
+   "color": "#C6F432",
+   "size": 300,
+   "every_s": 10.5,
+   "dur": 4,
+   "what": "Hookdagi umumiy son va nutqdagi «birinchi/ikkinchi/uchinchi» so‘zlari laym gradientli (#D8FF2A→#6DBB1E) katta raqam kartasiga aylanadi (x 0,2, y 0,3). Karta blur-fade 0,25 s bilan kiradi. Ayni paytda "
+  },
+  "fx": {
+   "words": {
+    "every_s": 4,
+    "font": "Montserrat",
+    "size": 120,
+    "color": "#FFFFFF",
+    "y": 0.27,
+    "upper": false,
+    "dur": 1.6,
+    "anim": "slide"
+   },
+   "badge": {
+    "bg": "none",
+    "color": "#B6F23A",
+    "size": 380,
+    "dur": 2.4
+   },
+   "steps": {
+    "color": "#B6F23A"
+   }
+  }
+ },
+ {
+  "id": "sariq-nur",
+  "name": "Sariq nur",
+  "desc": "Issiq kino talking-head: markazda 1–3 oq so‘z, har 1–1,5 s da sariq nurli ×2,2 kalit so‘z, har ~2,4 s da B-roll/punch/kinetik joy nomi/to‘q maket-karta",
+  "rules": "1) Hook 0–3,5 s: har 0,75 s da sariq kalit so‘z (ism, lavozim, brend) + pop SFX. 3,0 s da brend nomi: qalin sariq + oq Playfair italic qatlam. 3,5 s da fon blur 12 px. 2) Subtitr: markaz y=0,52, 1–3 so‘z, oq Inter Bold ~64 px. Yordamchi so‘z kulrang #BDBDBD, 0,75 o‘lcham, siljigan. Kontur/plashka yo‘q. 3) Har 1–1,5 s da 1 kalit so‘z: sariq #F5E31E ×2,2, 0,25 s blur→aniq, scale 115→100, glow 30 px. 4) Har ~2,4 s da vizual almashuv: B-roll 1–4 s (ichida 0,5 s split-wipe) yoki qattiq punch-in 1,3x 0,5–1 s. Crossfade yo‘q. 5) Joy nomi/raqam: Bebas Neue vertikal, chap chekka, balandlikning 95%, gradient #E8792B→#2F6FA8, 1 s. 6) Oxirgi 25%: to‘q #1E1E1E karta, yuz radiusi 24 px ramkada tepada, pastda oq-qora cutout metafora + kulrang label. 7) SFX: har kalit so‘z va o‘tishda pop/whoosh (~1,5 s da 1), nutqdan 8–10 dB past. 8) Musiqa: korporativ pad 0,10, oxirida so‘nadi. 9) Grade: issiq tungsten kino, soya #281F19, yorug‘ #DCBC81, to‘yinganlik 0,19. Sariq faqat kalit so‘zda.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.25,
+   "music": "corporate",
+   "music_vol": 0.1,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat Regular",
+   "size": 64,
+   "upper": false,
+   "color": "#D9D9D9",
+   "active": "#FFFFFF",
+   "outline": 0,
+   "outline_color": "#000000",
+   "box": false,
+   "box_color": "#000000",
+   "box_opacity": 0,
+   "words": 2,
+   "pos": "orta",
+   "kw_scale": 2.2,
+   "rest_scale": 0.75,
+   "kw_font": "Montserrat",
+   "kw_color": "#F5E31E",
+   "kw_upper": false,
+   "anim": "pop",
+   "karaoke": false,
+   "kw_glow": "#F5E31E"
+  },
+  "cards": {
+   "style": "vertical",
+   "font": "Bebas Neue",
+   "color": "#E8792B",
+   "size": 260,
+   "every_s": 8,
+   "dur": 1,
+   "what": "Nutqdagi joy nomi yoki raqam vertikal katta kinetik so‘z bo‘lib chap chekkada 1 s chiqadi (LONDON kabi): balandlikning ~95%, to‘q sariq #E8792B→ko‘k #2F6FA8 gradient, pastdan yuqoriga yoziladi, whoosh"
+  },
+  "fx": {
+   "words": {
+    "every_s": 1.3,
+    "font": "Montserrat",
+    "size": 170,
+    "color": "#FFE14D",
+    "glow": "#FFB000",
+    "y": 0.56,
+    "upper": false,
+    "dur": 1.1,
+    "anim": "pop"
+   },
+   "broll": {
+    "every_s": 9,
+    "dur": 1.6
+   }
+  }
+ },
+ {
+  "id": "qizil-lenta",
+  "name": "Qizil lenta",
+  "desc": "Qorong‘i kino studiya: ikki qavatli subtitr, qizil lenta, yozma urg‘u so‘z, oq 3D raqam kartalari va 244 wpm ritm",
+  "rules": "1) Subtitr y=0,6 da: ingichka oq Montserrat 46 px + qalin kalit so‘z 78 px (1,7×). Blur-fade 0,25 s, gap tugasa blok tozalanadi. 2) Raqam, natija va CTA so‘ziga qizil lenta #C8102E (0,9), so‘zdan 0,2 s keyin o‘ngdan wipe 0,25 s, ~har 2-gapda. 3) Har 2–3 gapda 1 urg‘u so‘z Caveat shriftida, 1,9× katta. 4) Hook 0–4,5 s: qalin so‘z 0,0 s da, 0,5 s da qizil swoosh + pop, 1,0 s da yozma so‘z, 2,0 s da lenta, 4,5 s da whoosh bilan oq kartaga kesim. 5) Har raqamga oq karta #F5F3F2 (to‘r + diagonal soya), 3D qizil raqam ~300 px, 1,8–2,7 s, har ~8 s, dolly-out 12%. 6) Kesimlar orasida 100/112% punch, ichida push-in 2%/s, shot 3–4 s. 7) Pauza ≤0,25 s, 244 wpm. 8) Har kesimda whoosh, har lentada pop (~1 SFX/1,2 s). 9) Rang kino-qorong‘i (yorug‘lik 0,34), fonda lofi 0,08. 10) CTA so‘zlari ketma-ket lentada, har biri pop bilan.",
+  "params": {
+   "sub_pos": "orta",
+   "hook_style": "none",
+   "label_style": "accent",
+   "grade": "kino",
+   "zoom": 0,
+   "zoom_core": false,
+   "pause": 0.25,
+   "music": "lofi",
+   "music_vol": 0.08,
+   "sfx_level": 0.5,
+   "progress": false
+  },
+  "caption": {
+   "font": "Montserrat Regular",
+   "size": 74,
+   "upper": false,
+   "color": "#FFFFFF",
+   "active": "#FFFFFF",
+   "outline": 1,
+   "outline_color": "#1A0A0A",
+   "box": false,
+   "box_color": "#C8102E",
+   "box_opacity": 0.9,
+   "words": 3,
+   "pos": "orta",
+   "kw_scale": 1.8,
+   "rest_scale": 1,
+   "kw_font": "Montserrat",
+   "kw_color": "#FFFFFF",
+   "kw_upper": false,
+   "anim": "fade",
+   "karaoke": false,
+   "kw_box": "#C8102E",
+   "emph_font": "Caveat",
+   "emph_scale": 1.9,
+   "emph_color": "#FFFFFF"
+  },
+  "cards": {
+   "font": "Montserrat",
+   "color": "#C8102E",
+   "size": 300,
+   "bg": "#F5F3F2",
+   "sub_color": "#2A1A1A",
+   "every_s": 8,
+   "dur": 2.3,
+   "what": "Nutqdagi raqam (10K, $15 000, 3 ta xato) yoki ro‘yxat bandi oq qog‘oz fonda (#F5F3F2, millimetrovka to‘r, diagonal soya) 3D ekstruziyali qizil katta raqam bo‘ladi. Ustida va ostida ingichka to‘q kulra"
+  },
+  "fx": {
+   "words": {
+    "every_s": 7,
+    "font": "Montserrat",
+    "size": 190,
+    "y": 0.6,
+    "upper": false,
+    "dur": 1.3,
+    "anim": "blur"
+   },
+   "num3d": {
+    "color": "#C8102E",
+    "bg": "#F5F3F2",
+    "sub_color": "#2A1A1A",
+    "size": 340,
+    "font": "Montserrat"
+   }
+  }
+ }
+]

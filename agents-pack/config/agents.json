@@ -1,0 +1,306 @@
+{
+ "_izoh": "Admin sozlamasi (v1.4): har agent modeli, holati va rejimi. Platforma --model va --max-turns ni shu fayldan oladi. UI'da faqat ko'rish (D15, D40). Model: opus | sonnet | haiku yoki to'liq ID.",
+ "timeout_sec": 600,
+ "max_parallel_runs": 2,
+ "agents": {
+  "brand-analyst": {
+   "area": "brand",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "idea-refiner": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "reels-writer": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "carousel-designer": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "stories-designer": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "copywriter": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "qa-reviewer": {
+   "area": "lab",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "smm-manager": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "plan_only",
+   "_izoh": "v1.4: buyruqni amallar rejasiga aylantiradi, bajarishni platforma kodi qiladi"
+  },
+  "strategist": {
+   "area": "smm",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "calendar-planner": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": false,
+   "auto_qa": false,
+   "mode": "off",
+   "_izoh": "v1.4: o'chiq — joylash vaqtini platforma kodi hisoblaydi (SPEC R15)"
+  },
+  "results-analyst": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "competitor-analyst": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "material",
+   "_izoh": "v1.4: faqat rahbar bergan material bilan, tarmoqsiz (SPEC D40)"
+  },
+  "trend-scout": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "material",
+   "_izoh": "v1.4: faqat rahbar bergan material bilan, tarmoqsiz (SPEC D40)"
+  },
+  "motion-designer": {
+   "area": "lab",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "product-curator": {
+   "area": "brand",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal",
+   "_izoh": "F52: internet faqat brendning rasmiy saytlari (products.json.sites)"
+  },
+  "style-analyst": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "montage-editor": {
+   "area": "lab",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "expert-editor": {
+   "area": "lab",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": true,
+   "mode": "normal"
+  },
+  "profile-auditor": {
+   "area": "brand",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "ad-strategist": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "partner-kit": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "academy-writer": {
+   "area": "smm",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-analyst": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-ideagen": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-critic": {
+   "area": "zavod",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-trainer": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-assistant": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-scripter": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "cf-dnk": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "montaj-director": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "uslub-organuvchi": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "rival-scan": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "rival-report": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "kf-gate": {
+   "area": "zavod",
+   "model": "opus",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal",
+   "_izoh": "v2.7-port P6 (manba models.py gate=opus): sifat darvozasi — 3 s testi + fakt"
+  },
+  "kf-hooks": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal",
+   "_izoh": "v2.7-port P6 (hooks_score=sonnet)"
+  },
+  "kf-captions": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal",
+   "_izoh": "v2.7-port P6 (captions=sonnet)"
+  },
+  "kf-best": {
+   "area": "zavod",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal",
+   "_izoh": "v2.7-port P6 (weekly_best=sonnet)"
+  },
+  "us-deck": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "us-post": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  },
+  "us-style": {
+   "area": "lab",
+   "model": "sonnet",
+   "enabled": true,
+   "auto_qa": false,
+   "mode": "normal"
+  }
+ },
+ "night_window": {
+  "start": "22:00",
+  "end": "07:00",
+  "tz": "Asia/Tashkent"
+ },
+ "model_weights": {
+  "opus": 5,
+  "sonnet": 1,
+  "haiku": 0.25
+ }
+}

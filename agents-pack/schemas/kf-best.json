@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "kf-best",
+  "type": "object",
+  "properties": {
+    "why": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repeat": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "about": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic",
+          "about"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "why",
+    "repeat",
+    "ideas",
+    "notes"
+  ],
+  "additionalProperties": false
+}

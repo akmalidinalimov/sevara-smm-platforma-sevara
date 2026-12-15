@@ -1,0 +1,79 @@
+{
+ "type": "object",
+ "properties": {
+  "instagram": {
+   "type": "object",
+   "properties": {
+    "first_line": {
+     "type": "string"
+    },
+    "caption": {
+     "type": "string"
+    },
+    "hashtags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "char_count": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "first_line",
+    "caption",
+    "hashtags",
+    "char_count"
+   ],
+   "additionalProperties": false
+  },
+  "telegram": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "char_count": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "text",
+    "char_count"
+   ],
+   "additionalProperties": false
+  },
+  "alt_first_lines": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cta": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "instagram",
+  "telegram",
+  "alt_first_lines",
+  "cta",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "copywriter"
+}

@@ -1,0 +1,240 @@
+{
+  "_izoh": "Content Lab skillari. Har skill .claude/skills/<nom>/SKILL.md da turadi. 'agents' — qaysi agentlar ishlata oladi. 'default_on' — Content Lab'da avtomatik belgilanadimi. Brend bo'yicha cheklash: 'brands' (bo'sh = hammasi).",
+  "skills": [
+    {
+      "name": "motion-studio",
+      "title": "Motion Studio (kadrma-kadr animatsiya)",
+      "agents": [
+        "motion-designer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Platformada: ssenariy tasdiqlangandan keyin. Canvas rejimi (window.render(f)) render-video.mjs da qo'llab-quvvatlanadi. Ovozni sintez qilish (score.mjs) platformada yo'q — musiqa library'dan."
+    },
+    {
+      "name": "sevara-motion-style",
+      "title": "Sevara motion uslubi",
+      "agents": [
+        "motion-designer",
+        "reels-writer"
+      ],
+      "brands": [
+        "sevara-shuhratbekovna"
+      ],
+      "default_on": true,
+      "_izoh": "motion-studio bilan birga: Sevara ranglari, oltin ip, shriftlar, ovoz, kontent qoidalari."
+    },
+    {
+      "name": "sevara-panorama-carousel",
+      "title": "Sevara panorama karusel",
+      "agents": [
+        "carousel-designer"
+      ],
+      "brands": [
+        "sevara-shuhratbekovna"
+      ],
+      "default_on": true,
+      "_izoh": "manba uslubidan moslangan: navy+oltin, Playfair/Montserrat, SS monogramma, arklar. Platformada 1080x1350."
+    },
+    {
+      "name": "greenleaf-motion-style",
+      "title": "Greenleaf motion uslubi",
+      "agents": [
+        "motion-designer",
+        "reels-writer"
+      ],
+      "brands": [
+        "greenleaf"
+      ],
+      "default_on": true,
+      "_izoh": "motion-studio bilan birga: yashil+sariq, barg, shisha, tomchi motivi, kontent taqiqlari."
+    },
+    {
+      "name": "greenleaf-panorama-carousel",
+      "title": "Greenleaf panorama karusel",
+      "agents": [
+        "carousel-designer"
+      ],
+      "brands": [
+        "greenleaf"
+      ],
+      "default_on": true,
+      "_izoh": "Yashil #0E5E14 + sariq #F9A825, Montserrat/Inter, barg motivi, kod bilan chizilgan mahsulot shishasi muqovada."
+    },
+    {
+      "name": "misol-hook-formulalari",
+      "title": "Hook formulalari (misol)",
+      "agents": [
+        "idea-refiner",
+        "reels-writer",
+        "carousel-designer",
+        "copywriter"
+      ],
+      "brands": [],
+      "default_on": false
+    },
+    {
+      "name": "expert-reel",
+      "title": "Ekspert video (talking-head) montaji",
+      "agents": [
+        "expert-editor"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "F56 platforma moslamasi: reel-motion-director qoidalarini montaj rejasi (EDL) maydonlariga o'giradi."
+    },
+    {
+      "name": "reel-motion-director",
+      "title": "Reel motion director (talking-head → motion reel)",
+      "agents": [
+        "expert-editor",
+        "montage-editor"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Ega skilli. Ekspert video asosiy qoidalari: brend lock, xavfsiz zona 285–1635 (reklama ≤1248), qattiq kesimsiz o'tish, 2 so'zli subtitr + urg'u, grade+grain, -14 LUFS, o'lchangan tekshiruv. Platformada ffmpeg reja (EDL) orqali; reel.html/canvas qismi motion-designer'da. montage-editor: faqat EDL qo'llaydigan qoidalar (safe zone, yuz ustiga matn yo'q, subtitr, grade, o'tishlar)."
+    },
+    {
+      "name": "reel-qa-critic",
+      "title": "Reel QA critic (100 ballik baho)",
+      "agents": [
+        "qa-reviewer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Ega skilli. Ekspert video QA: 100 ballik jadval, ≥85 o'tadi."
+    },
+    {
+      "name": "premium-carousel-system",
+      "title": "Premium karusel tizimi (3 yo'nalish, 8 paradigma, 23 maket, 50 ballik tanqid)",
+      "agents": [
+        "carousel-designer",
+        "qa-reviewer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Kompozitsiya tizimi: huashu-design, ian-xhs-carousel, hallmark (MIT) va Anthropic canvas/frontend-design (Apache) g'oyalaridan moslangan. Brend skilli rang/shrift/motivni belgilaydi, bu skill maket/ritm/o'qilishi/tanqidni."
+    },
+    {
+      "name": "ig-carousel-copy",
+      "title": "Instagram karusel matni (formulalar, ochiq halqa, AI izlarini tozalash)",
+      "agents": [
+        "carousel-designer",
+        "copywriter",
+        "idea-refiner",
+        "qa-reviewer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "instagram-skills (Sergey Bulaev, MIT) va storytelling-skills (Muhammad Yasin, MIT) references/vendor da; nashr/Apify kodi olinmagan."
+    },
+    {
+      "name": "premium-motion-language",
+      "title": "Premium motion tili (tipografiya, chuqurlik, look)",
+      "agents": [
+        "motion-designer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Egasining brand-motion-kit skillidan brend-neytral moslangan; ranglar brand-kit.json dan."
+    },
+    {
+      "name": "hook-lab",
+      "title": "Hook laboratoriyasi (10 hook, baho, retention tuzilmasi)",
+      "agents": [
+        "reels-writer",
+        "idea-refiner",
+        "carousel-designer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Egasining viral-video-director skillidan moslangan (Ziza/ishlab chiqarish qismlari olib tashlangan)."
+    },
+    {
+      "name": "cf-jamoa",
+      "title": "Zavod: jamoa protokoli (zanjir, uzatish, xilma-xillik, saboqlar)",
+      "agents": [
+        "cf-analyst",
+        "cf-ideagen",
+        "cf-critic",
+        "cf-trainer",
+        "cf-assistant"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Kontent zavodi (F71). Brendsiz; brend ovozi dnk.md dan."
+    },
+    {
+      "name": "cf-trend-tahlil",
+      "title": "Zavod: trend va raqobatchi tahlili (outlier, share rate, hook formulalari)",
+      "agents": [
+        "cf-analyst"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "IG faqat o'qish."
+    },
+    {
+      "name": "cf-profil",
+      "title": "Zavod: o'z profil tahlili (mediana, x, 3 tavsiya)",
+      "agents": [
+        "cf-analyst"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Raqam to'qilmaydi."
+    },
+    {
+      "name": "cf-ssenariy",
+      "title": "Zavod: ssenariy standarti (5 hook, fakt+kinoya, uzunlik, CTA)",
+      "agents": [
+        "cf-ideagen",
+        "cf-critic"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "reels-writer ga ulash — ega qarori (docs/ZAVOD-MIYA.md)."
+    },
+    {
+      "name": "cf-karusel",
+      "title": "Zavod: reel + karusel juftligi (tuzilma, caption)",
+      "agents": [
+        "cf-ideagen",
+        "cf-critic"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Vizual — brendning karusel skilli."
+    },
+    {
+      "name": "cf-tanqid",
+      "title": "Zavod: tanqidchi (avto tekshiruv check.mjs + 100 ball)",
+      "agents": [
+        "cf-critic"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "scripts/check.mjs — C modul verify() da ishlatishi mumkin."
+    },
+    {
+      "name": "cf-reel-standart",
+      "title": "Zavod: motion reel ishlab chiqarish standarti",
+      "agents": [
+        "cf-critic"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "motion-designer ga ulash — ega qarori."
+    },
+    {
+      "name": "cf-trener",
+      "title": "Zavod: trener usuli (kunlik yangi qoida)",
+      "agents": [
+        "cf-trainer"
+      ],
+      "brands": [],
+      "default_on": true,
+      "_izoh": "Stekdan tashqari pullik vosita tavsiya qilinmaydi."
+    }
+  ]
+}

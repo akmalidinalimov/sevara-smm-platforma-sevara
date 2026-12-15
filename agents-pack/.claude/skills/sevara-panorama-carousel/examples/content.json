@@ -1,0 +1,63 @@
+{
+  "title": "Instagram sotishi uchun 5 qadam — karusel (QORALAMA)",
+  "accent": "#C9A227",
+  "fill": "#1F2A44",
+  "ink": "#1F2A44",
+  "bg": "#FBF8F3",
+  "label_color": "#8A6A10",
+  "name": "Sevara Shuhratbekovna",
+  "monogram": "SS",
+  "logo_url": null,
+  "avatar_url": null,
+  "photo_url": null,
+  "handle": null,
+  "expert_line": "SMM agentlik rahbari",
+  "swipe": "Varaqlang →",
+  "cover": {
+    "number": "5",
+    "bubble": "ta\nqadam",
+    "tag": "Instagram sotsin",
+    "sub": "Saqlab qo'ying — rejangizni tekshiring"
+  },
+  "steps": [
+    {
+      "title": "Auditoriya",
+      "label": "1-QADAM",
+      "body": "Kimga sotasiz? Yoshi, shahri, og'rig'i. «Hamma» uchun yozilgan post hech kimga yetib bormaydi.",
+      "bold": "Bitta mijozni aniq tasavvur qiling."
+    },
+    {
+      "title": "Taklif",
+      "label": "2-QADAM",
+      "body": "Profilga kirgan odam 3 soniyada tushunishi kerak: nima sotasiz va nega aynan sizdan olish kerak."
+    },
+    {
+      "title": "Ishonch",
+      "label": "3-QADAM",
+      "body": "Sahna ortidan kadrlar, jarayon, mijoz fikrlari. Odamlar sizni bilmasdan turib sotib olmaydi.",
+      "bold": "ISHONCH — SOTUVDAN OLDIN"
+    },
+    {
+      "title": "Rubrikalar",
+      "label": "4-QADAM",
+      "body": "Har kuni «nima joylayman?» deb o'ylamang. 3–4 doimiy rubrika tuzing va reja bo'yicha ishlang."
+    },
+    {
+      "title": "Direct",
+      "label": "5-QADAM",
+      "body": "Har postda bitta aniq chaqiriq bo'lsin: nima deb yozish kerakligini ayting. Javobni tez bering."
+    }
+  ],
+  "bonus": {
+    "number": "6",
+    "label": "Bonus qoida",
+    "tag": "Tizim",
+    "body": "Har kuni emas — **tizimli** joylang. Haftasiga 3 ta o'ylangan post 7 ta tasodifiy postdan kuchli."
+  },
+  "cta": {
+    "big": "RAHMAT",
+    "script": "sizga",
+    "text": "Foydali bo'ldimi? **Saqlab qo'ying** va Direct'ga «REJA» deb yozing."
+  },
+  "cover_art": "phone"
+}

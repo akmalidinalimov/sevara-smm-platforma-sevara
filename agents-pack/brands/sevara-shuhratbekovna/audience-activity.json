@@ -1,0 +1,71 @@
+{
+ "_izoh": "Instagram → Professional panel → Auditoriya → Eng faol vaqtlar. 0=past, 3=eng yuqori. Oyiga 1 marta yangilang.",
+ "updated": "2026-12-07",
+ "slots": [
+  "08:00",
+  "10:00",
+  "12:30",
+  "15:00",
+  "19:30",
+  "21:30"
+ ],
+ "days": {
+  "Du": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Se": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Chor": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Pay": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Ju": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Sha": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Yak": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "_holat": "kiritilmagan — standart vaqtlar ishlatiladi"
+}

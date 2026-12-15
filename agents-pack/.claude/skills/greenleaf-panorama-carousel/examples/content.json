@@ -1,0 +1,32 @@
+{
+  "title": "Tabiiy vositani to'g'ri tanlash: 5 qadam — karusel (QORALAMA)",
+  "accent": "#F9A825",
+  "fill": "#0E5E14",
+  "ink": "#0E5E14",
+  "bg": "#F7FBF4",
+  "label_color": "#0E7A0B",
+  "name": "Greenleaf",
+  "monogram": "GL",
+  "logo_url": null,
+  "avatar_url": null,
+  "photo_url": null,
+  "cover_art": "bottle",
+  "handle": null,
+  "expert_line": "Tabiiy parvarish va uy uchun",
+  "swipe": "Varaqlang →",
+  "cover": {
+    "number": "5",
+    "bubble": "ta\nqadam",
+    "tag": "To'g'ri tanlang",
+    "sub": "Saqlab qo'ying — xaridda kerak bo'ladi"
+  },
+  "steps": [
+    {"title": "Tarkib", "label": "1-QADAM", "body": "Yorliqni o'qing: ro'yxat boshida o'simlik ekstraktlari tursin. Tarkib qisqa va tushunarli bo'lsin.", "bold": "Avval tarkib, keyin narx."},
+    {"title": "Maqsad", "label": "2-QADAM", "body": "Nima kerak: yuz parvarishi, soch, kir yuvish yoki idish? Har vazifaga o'z vositasi bor."},
+    {"title": "Me'yor", "label": "3-QADAM", "body": "Konsentrat oz sarflanadi. Yorliqdagi me'yorda ishlating — shisha uzoqqa yetadi.", "bold": "KO'P QUYISH — ISROF"},
+    {"title": "Saqlash", "label": "4-QADAM", "body": "Quyosh tushmaydigan, salqin joyda saqlang. Qopqog'ini mahkam yoping."},
+    {"title": "Kuzatish", "label": "5-QADAM", "body": "Yangi vositani 1 hafta kuzating: teringiz va uyingiz qanday his qilyapti — o'zingiz baholang."}
+  ],
+  "bonus": {"number": "6", "label": "Bonus qoida", "tag": "Oz — soz", "body": "Javonni 10 ta vosita bilan to'ldirmang. **3–4 ta to'g'ri tanlangan** vosita yetarli."},
+  "cta": {"big": "RAHMAT", "script": "sizga", "text": "Mos vositani birga tanlaymiz — **buyurtma uchun Direct'ga** yozing."}
+}

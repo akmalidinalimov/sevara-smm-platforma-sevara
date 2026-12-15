@@ -1,0 +1,197 @@
+{
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "goal": {
+   "type": "string"
+  },
+  "kpis": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "target",
+     "why"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "audience_focus": {
+   "type": "string"
+  },
+  "pillars": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "share_pct": {
+      "type": "number"
+     },
+     "purpose": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "share_pct",
+     "purpose"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "key_dates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "idea": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "date",
+     "name",
+     "idea"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "campaigns": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "start": {
+      "type": "string"
+     },
+     "end": {
+      "type": "string"
+     },
+     "offer": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "start",
+     "end",
+     "offer",
+     "status"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "topics": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "week": {
+      "type": "integer"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "post",
+       "carousel",
+       "reels",
+       "stories"
+      ]
+     },
+     "pillar": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "hook_direction": {
+      "type": "string"
+     },
+     "purpose": {
+      "type": "string",
+      "enum": [
+       "awareness",
+       "engagement",
+       "conversion"
+      ]
+     },
+     "rubric": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "n",
+     "week",
+     "format",
+     "pillar",
+     "title",
+     "hook_direction",
+     "purpose",
+     "rubric"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "month",
+  "goal",
+  "kpis",
+  "audience_focus",
+  "pillars",
+  "key_dates",
+  "campaigns",
+  "topics",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "strategist"
+}

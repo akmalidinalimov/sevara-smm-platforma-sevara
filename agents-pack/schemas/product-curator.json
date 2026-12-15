@@ -1,0 +1,139 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "name_source",
+    "description_uz",
+    "facts",
+    "source",
+    "photo",
+    "status",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "description_uz": {
+      "type": "string",
+      "maxLength": 260
+    },
+    "description_ru": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "usage_uz": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "source_url"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "owner",
+            "page",
+            "site"
+          ]
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string"
+        },
+        "cutout": {
+          "type": "string",
+          "enum": [
+            "key",
+            "ai"
+          ]
+        },
+        "placement": {
+          "type": "string"
+        }
+      }
+    },
+    "ad_angles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "needs_info"
+      ]
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "name_source": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "label"
+      ]
+    },
+    "label_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

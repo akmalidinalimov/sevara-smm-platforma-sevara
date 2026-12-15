@@ -1,0 +1,148 @@
+/* v2.7-port P5 — Analitika → Kuzatuv akkauntlari. Sevara tokenlari (globals.css), manba joylashuvi. */
+.kz{display:grid;gap:22px;min-width:0}
+.kz>*{min-width:0}
+.kz-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.kz-head h2{margin:0;font-size:21px;letter-spacing:-.01em;flex:0 1 auto}
+.kz-head .btn{margin-left:auto}
+.kz-note{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5;max-width:72ch}
+.kz-note a{color:var(--accent2);font-weight:700;text-decoration:underline}
+.kz-empty p{margin:0;color:var(--muted)}
+
+/* o'z natijalarimiz */
+.kz-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kz-kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kz-kpi b{font-size:28px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kz-kpi span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.kz-kpi[data-k=reach]{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.kz-kpi[data-k=reach] span{color:#b9d3b4}
+.kz-kpi[data-k=format] b,.kz-kpi[data-k=time] b{font-size:20px}
+@media (max-width:1100px){.kz-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.kz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kz-kpi b{font-size:23px}}
+
+/* holat qatorlari */
+.kz-msg{min-height:0;font-size:14px;font-weight:600;color:var(--ok);margin:0 0 6px}
+.kz-msg:empty{display:none}
+.kz-msg.bad{color:var(--bad)}
+.kz-run{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.kz-dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 2px;animation:kzP 1.2s infinite}
+.kz-dots i:nth-child(2){animation-delay:.2s}.kz-dots i:nth-child(3){animation-delay:.4s}
+@keyframes kzP{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* hisobot havolasi */
+.kz-teaser{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;margin:0 0 12px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;cursor:pointer}
+.kz-teaser .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.kz-teaser b{display:block;font-size:15px}.kz-teaser small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+
+/* akkaunt kartalari: telefonda gorizontal lenta, katta ekranda to'r */
+.kz-grid{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+@media (min-width:860px){.kz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));overflow:visible}}
+.kz-c{flex:none;width:186px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+@media (min-width:860px){.kz-c{width:auto}}
+@media (hover:hover){.kz-c:hover{border-color:var(--accent)}}
+.kz-c:active{transform:scale(.98)}
+.kz-c .h{font-size:14.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.kz-c>small{color:var(--muted);font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kz-c-n{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.kz-c-n b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.kz-c-n small{font-size:12px;color:var(--muted)}
+.kz-c-f{display:flex;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.kz-meter{display:block;width:100%;height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:4px 0 2px}
+.kz-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.kz-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;width:100%}
+.kz-chips span,.kz-chips button{font-family:inherit;font-weight:700;font-size:11px;line-height:1.2;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--muted);border:0}
+.kz-chips .g{background:rgba(29,189,16,.14);color:var(--accent2)}
+.kz-chips .y{background:rgba(201,138,6,.14);color:var(--warn)}
+.kz-chips button{cursor:pointer;color:var(--text);min-height:28px}
+.kz-add{align-items:center;justify-content:center;text-align:center;border-style:dashed;border-width:1.5px;background:transparent;color:var(--muted);min-height:200px}
+.kz-add b{color:var(--text)}
+.kz-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+.kz-av.big{width:58px;height:58px;font-size:23px}
+.kz-av.plus{background:var(--surface2);color:var(--text);margin-bottom:6px}
+
+/* oynalar */
+.kz-dlg{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(15,29,12,.3)}
+.kz-dlg.wide{width:min(720px,calc(100vw - 24px))}
+.kz-dlg::backdrop{background:rgba(15,29,12,.42);backdrop-filter:blur(6px)}
+.kz-dlg[open]{animation:kzUp .32s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes kzUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){.kz-dlg,.kz-dlg.wide{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh}}
+.kz-dlg-in{padding:18px 18px calc(22px + env(safe-area-inset-bottom));overflow-y:auto;max-height:inherit}
+.kz-dlg-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:sticky;top:-18px;background:var(--surface);padding:6px 0;z-index:1}
+.kz-dlg-h h3{margin:0;font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.kz-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.kz-x.sm{width:32px;height:32px}
+.kz-x:hover{background:var(--line)}
+
+.kz-acc-top{display:flex;gap:12px;align-items:center}
+.kz-acc-top>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kz-acc-top .nm{font-size:16px}
+.kz-lnk{font-size:13px;font-weight:700;color:var(--accent2);text-decoration:underline;text-underline-offset:2px}
+.kz-ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.kz-ms div{background:var(--surface2);border-radius:14px;padding:10px 6px;text-align:center}
+.kz-ms b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.kz-ms span{font-size:11.5px;color:var(--muted);line-height:1.25;display:block;margin-top:2px}
+@media (max-width:420px){.kz-ms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kz-an,.kz-sum{border-radius:16px;background:rgba(29,189,16,.09);border:1px solid rgba(29,189,16,.22);padding:12px 14px;font-size:14px;line-height:1.5}
+.kz-an h4,.kz-sum h4{margin:0 0 4px;font-size:13px;color:var(--accent2)}
+.kz-an p,.kz-sum p{margin:4px 0}
+.kz-an ul{margin:4px 0 0;padding-left:18px}
+.kz-sub{margin:18px 0 6px;font-size:15px}
+.kz-v{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.kz-v:first-child{border-top:0}
+.kz-v .n{flex:none;min-width:64px;text-align:center;border-radius:12px;background:var(--surface2);padding:6px 4px}
+.kz-v .n b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.kz-v .n span{font-size:11px;color:var(--muted)}
+.kz-v .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}
+.kz-v .t small{color:var(--muted);font-size:12.5px}
+.kz-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.kz-del{color:var(--bad)}
+.kz-confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+.kz-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface2);margin-bottom:10px}
+.kz-seg button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:13.5px;padding:9px 6px;border-radius:10px;cursor:pointer;min-height:40px}
+.kz-seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(15,29,12,.12)}
+.kz-form{display:grid;gap:8px;margin-bottom:14px}
+.kz-form.two{grid-template-columns:1fr 1fr;align-items:end}
+.kz-form.two .btn,.kz-form-t{grid-column:1/-1}
+.kz-form label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kz-form p{margin:0}
+.kz-form .btn{justify-content:center}
+@media (max-width:480px){.kz-form.two{grid-template-columns:1fr}}
+.kz-drop{display:flex!important;align-items:center;justify-content:center;gap:10px;min-height:110px;border-radius:16px;border:1.5px dashed var(--line);background:var(--surface2);color:var(--muted);text-align:center;cursor:pointer;padding:10px;font-size:13.5px!important}
+.kz-file{position:absolute;width:1px;height:1px;opacity:0}
+.kz-file:focus-visible+.btn,.kz-drop:has(+.kz-file:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+
+/* hisobot */
+.kz-ms.four{margin-top:6px}
+.kz-work{list-style:none;counter-reset:w;margin:0;padding:0;display:grid;gap:8px}
+.kz-work li{counter-increment:w;position:relative;padding:12px 12px 12px 52px;border-radius:16px;border:1px solid var(--line)}
+.kz-work li::before{content:counter(w);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(29,189,16,.14);color:var(--accent2)}
+.kz-work b{font-size:14.5px}.kz-work p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.kz-tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.kz-tf{grid-template-columns:1fr}}
+.kz-tags{display:flex;flex-wrap:wrap;gap:6px}
+.kz-tags span{background:var(--surface2);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.kz-recs{display:grid;gap:8px}
+.kz-recs>div{display:flex;gap:10px;padding:12px;border-radius:16px;background:rgba(201,138,6,.1)}
+.kz-recs svg{flex:none;color:var(--warn);margin-top:2px}
+.kz-recs b{display:block;font-size:14px}.kz-recs small{display:block;font-size:13px;line-height:1.45;margin-top:2px}
+.kz-cmp button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.kz-cmp button:first-child{border-top:0}
+.kz-cmp .kz-av{width:34px;height:34px;font-size:14px}
+.kz-cmp .m{flex:1;min-width:0}
+.kz-cmp .m b{font-size:13.5px;display:block}.kz-cmp .m small{color:var(--muted);font-weight:500}
+.kz-cmp em{font-style:normal;font-weight:800;font-size:14px;flex:none;font-variant-numeric:tabular-nums}
+.kz-cmp em small{font-weight:600;color:var(--muted)}
+.kz-wide{width:100%;justify-content:center;margin-top:16px;min-height:48px}
+
+/* Bosh vidjeti */
+.kz-w-n{display:flex;align-items:baseline;gap:8px}
+.kz-w-n b{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kz-w-n small{color:var(--muted);font-size:13px}
+.kz-w-t{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.4}
+.kz-w-t small{color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+.kz :focus-visible,.kz-dlg :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.kz-dlg[open],.kz-dots i,.kz-meter i{animation:none;transition:none}}
+/* ikonlar klassik ko'rinishda ham (studio.css faqat [data-ui=studio] ichida chizadi) */
+.kz svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kz svg.i.s{width:19px;height:19px}.kz svg.i.xs{width:14px;height:14px;stroke-width:2}

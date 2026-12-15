@@ -1,0 +1,984 @@
+// AI SMM Studio — bugungi kesim (M1–M4 minimal). SPEC 10-bo'lim asosida, keyin kengayadi.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AppMeta {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  login        String    @unique
+  name         String
+  passwordHash String
+  role         String // admin | client
+  status       String    @default("active")
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// Brend: agentlar o'qiydigan hamma narsa shu yerda (D43 — yagona manba DB).
+model Brand {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  name          String
+  type          String   @default("client") // client | internal
+  contentLang   String   @default("uz") // uz | ru | uz+ru
+  status        String   @default("active")
+  brandMd       String   @default("")
+  instructionMd String   @default("")
+  knowledgeMd   String   @default("")
+  audienceJson  String   @default("{}")
+  kitJson       String   @default("{}") // brand-kit.json
+  productSites  String   @default("[]")
+  clientApproval Boolean @default(true)
+  description   String   @default("")
+  contractFee   Int      @default(0) // contractCurrency da (V4)
+  contractCurrency String @default("UZS") // UZS | USD (D16)
+  paymentDay    Int      @default(5) // 1–28 (D39)
+  team          String   @default("[]") // mas'ullar ro'yxati (D35)
+  reelsProd     String   @default("motion") // motion | filmed (D42)
+  pkgPosts      Int      @default(8) // R10
+  pkgReels      Int      @default(4)
+  pkgStories    Int      @default(12)
+  logoPath      String? // MEDIA_DIR ichida (V7)
+  kbUpdatedAt   DateTime?
+  rubricsJson   String   @default("[]") // D61 [{key,name,share,offer,desc}]
+  igHandle      String? // F57, "@" siz
+  adsEnabled    Boolean  @default(false) // F58
+  partnersEnabled Boolean @default(false) // F59 (D67)
+  kitStatus     String   @default("final") // final | temporary (D65)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  products Product[]
+  files    SourceFile[]
+  plans    MonthPlan[]
+  links    ClientLink[]
+  kbHistory KnowledgeHistory[]
+  items    ContentItem[]
+  runs     AgentRun[]
+  media    MediaAsset[]
+  incomes  IncomeEntry[]
+  monthStats BrandMonthStat[]
+  expenses ExpenseEntry[]
+  staff    StaffEntry[]
+  styleRefs StyleRef[]
+  audits    ProfileAudit[]
+  adPlans   AdPlan[]
+  goals     BrandGoal[]
+  partnerLeads PartnerLead[]
+  partnerKits  PartnerKit[]
+}
+
+// Mahsulot banki (F52) — serverda bazada, agentlar run papkasi orqali o'qiydi.
+model Product {
+  id          Int      @id @default(autoincrement())
+  brandId     Int
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  code        String // products.json dagi id
+  name        String
+  category    String   @default("")
+  description String   @default("")
+  dataJson    String   @default("{}") // product-curator kartasi to'liq
+  imagePath   String? // MEDIA_DIR ichidagi fonsiz rasm (cutout PNG)
+  origPath    String? // yuklangan asl rasm
+  img1x1      String? // Brand Kit 1:1
+  img4x5      String? // Brand Kit 4:5
+  ownerText   String   @default("")
+  pageUrl     String   @default("")
+  nameSource  String   @default("owner") // owner | label
+  status      String   @default("processing") // processing | ready | needs_info | failed
+  question    String?
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  @@unique([brandId, code])
+}
+
+model ContentItem {
+  id         Int       @id @default(autoincrement())
+  brandId    Int
+  brand      Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format     String // carousel | post | reels | stories
+  title      String
+  ideaText   String    @default("")
+  hook       String    @default("")
+  productId  Int?
+  source     String    @default("agency") // client | agency | plan | chat
+  planItem   Boolean   @default(false) // strategist yaratgan (F8)
+  planMonth  String? // YYYY-MM
+  pillar     String    @default("")
+  purpose    String? // awareness | engagement | conversion
+  status     String    @default("idea") // idea, draft, in_review, client_review, approved, published, changes_requested
+  chainState String    @default("none") // none | running | awaiting_script | done | failed
+  slides     Int?
+  production String? // reels: motion | filmed (D42)
+  durationS  Int? // reels davomiyligi
+  styleRefId Int? // F54: montaj uchun namuna uslubi
+  styleRef   StyleRef? @relation(fields: [styleRefId], references: [id], onDelete: SetNull)
+  rawVideo   String? // F54: o'z videomiz (MEDIA_DIR ga nisbatan)
+  musicPath  String? // F54: ixtiyoriy musiqa
+  rubric     String? // D61 rubrika kaliti
+  placement  String    @default("organic") // organic | ad (F58, D64)
+  plannedDate String? // YYYY-MM-DD
+  plannedTime String? // HH:MM (R15)
+  plannedTimeReason String?
+  assignee    String?
+  dueDate     String?
+  publishedUrl String?
+  publishedAt  DateTime?
+  metric     ContentMetric?
+  chat       ChatMessage[]
+  comments   Comment[]
+  statusLog  StatusChange[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  versions ContentVersion[]
+  runs     AgentRun[]
+  media    MediaAsset[]
+}
+
+model ContentVersion {
+  id          Int         @id @default(autoincrement())
+  itemId      Int
+  item        ContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  kind        String // slides | caption | qa | script
+  payloadJson String
+  isCurrent   Boolean     @default(true)
+  createdBy   String // agent nomi | manual | revert
+  runId       Int?
+  createdAt   DateTime    @default(now())
+
+  @@index([itemId, kind])
+}
+
+// Tahrirlash chati (D20/F27)
+model ChatMessage {
+  id        Int         @id @default(autoincrement())
+  itemId    Int
+  item      ContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  kind      String // slides | script | video | caption
+  role      String // user | agent
+  agent     String?
+  text      String
+  runId     Int?
+  createdAt DateTime    @default(now())
+}
+
+model AgentRun {
+  id           Int          @id @default(autoincrement())
+  purpose      String       @default("chain") // chain | chat | brand | plan
+  paramsJson   String       @default("{}")
+  brandId      Int
+  brand        Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  productId    Int? // purpose=product (product-curator)
+  itemId       Int?
+  item         ContentItem? @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  chainId      String?
+  chainStep    Int          @default(0)
+  agent        String
+  model        String
+  status       String       @default("queued") // queued | running | succeeded | failed
+  progress     Int          @default(0)
+  stage        String?
+  errorMessage String?
+  sessionId    String?
+  costUsd      Float?
+  modelWeight  Float? // R19 — run boshlanganda yoziladi
+  scheduledFor DateTime? // D31: kechki navbat — shu vaqtdan oldin boshlanmaydi
+  durationMs   Int?
+  outputJson   String?
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  createdAt    DateTime     @default(now())
+
+  @@index([status])
+  @@index([chainId])
+}
+
+// Bildirishnomalar (F35) — faqat platforma ichida
+model Notification {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  brandId   Int?
+  itemId    Int?
+  kind      String // ok | review | bad
+  text      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+}
+
+// Natijalar (F/R16) — joylangan kontent ko'rsatkichlari
+model ContentMetric {
+  id        Int         @id @default(autoincrement())
+  itemId    Int         @unique
+  item      ContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  reach     Int         @default(0)
+  likes     Int         @default(0)
+  comments  Int         @default(0)
+  saves     Int         @default(0)
+  shares    Int         @default(0)
+  views     Int         @default(0)
+  profileVisits Int     @default(0)
+  follows   Int         @default(0)
+  dms       Int         @default(0)
+  updatedAt DateTime    @updatedAt
+}
+
+model MediaAsset {
+  id        Int          @id @default(autoincrement())
+  brandId   Int
+  brand     Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  itemId    Int?
+  item      ContentItem? @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  type      String // render | image | video | logo
+  source    String       @default("agent")
+  filename  String
+  path      String // DATA_DIR ga nisbatan
+  mime      String
+  width     Int?
+  height    Int?
+  runId     Int?
+  createdAt DateTime     @default(now())
+}
+
+// S3 Tab 1 — brend haqida ma'lumot fayllari (F6)
+model SourceFile {
+  id            Int      @id @default(autoincrement())
+  brandId       Int
+  brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  filename      String
+  mime          String
+  sizeBytes     Int
+  path          String // MEDIA_DIR ga nisbatan
+  extractedText String?
+  uploadedAt    DateTime @default(now())
+}
+
+// Bilim bazasining oldingi nusxalari (oxirgi 20 tasi)
+model KnowledgeHistory {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  contentMd String
+  source    String   @default("manual") // manual | brand-analyst
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+// S5 oylik strategiya (strategist natijasi: maqsad, KPI, ustunlar, sanalar, kampaniyalar)
+model MonthPlan {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month     String // YYYY-MM
+  dataJson  String   @default("{}")
+  runId     Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([brandId, month])
+}
+
+// Izohlar (qaytarish izohlari ham) — ichki yoki mijozdan (F14, F37)
+model Comment {
+  id         Int         @id @default(autoincrement())
+  itemId     Int
+  item       ContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId     Int?
+  authorName String
+  source     String      @default("internal") // internal | client
+  text       String
+  createdAt  DateTime    @default(now())
+}
+
+// Holat o'tishlari jurnali (R11)
+model StatusChange {
+  id        Int         @id @default(autoincrement())
+  itemId    Int
+  item      ContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  from      String
+  to        String
+  userId    Int?
+  actorName String
+  source    String      @default("user") // user | client_link | system
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([itemId])
+}
+
+// Mijoz tasdiq havolasi /p/{token} (F37, D34)
+model ClientLink {
+  id         Int       @id @default(autoincrement())
+  token      String    @unique
+  brandId    Int
+  brand      Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  itemIds    String // JSON massiv
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdBy  Int
+  createdAt  DateTime  @default(now())
+}
+
+// ── H. Moliya (F17, F24, F41; R1–R6, R14, R17–R19) ──
+model IncomeEntry {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month     String // YYYY-MM
+  type      String // contract | extra | ad_commission
+  note      String   @default("")
+  amount    Int // o'z valyutasida, butun son
+  currency  String   @default("UZS") // UZS | USD
+  status    String   @default("unpaid") // paid | unpaid
+  dueDate   String? // YYYY-MM-DD
+  paidDate  String? // YYYY-MM-DD
+  auto      Boolean  @default(false) // R18 avto yozuv
+  createdAt DateTime @default(now())
+
+  @@index([brandId, month])
+  @@index([status, dueDate])
+}
+
+model ExpenseEntry {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month     String
+  category  String // ai | ads | ad_transit | other
+  note      String   @default("")
+  amount    Int
+  currency  String   @default("UZS")
+  createdAt DateTime @default(now())
+
+  @@index([brandId, month])
+}
+
+model StaffEntry {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month      String
+  personName String
+  role       String   @default("")
+  hours      Float // 0.5 qadam (V14)
+  rate       Int // soatiga, currency da
+  currency   String   @default("UZS")
+  createdAt  DateTime @default(now())
+
+  @@index([brandId, month])
+}
+
+model ExchangeRate {
+  month     String   @id // YYYY-MM, 1 USD = rate so'm
+  rate      Int
+  updatedAt DateTime @updatedAt
+}
+
+// F40: brend-oy statistikasi + oylik hisobot xulosasi
+model BrandMonthStat {
+  id             Int      @id @default(autoincrement())
+  brandId        Int
+  brand          Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month          String
+  followersStart Int?
+  followersEnd   Int?
+  dmsTotal       Int?
+  summary        String   @default("") // results-analyst xulosasi (≤120 so'z), rahbar tahrirlaydi
+  recsJson       String   @default("[]") // keyingi oyga 3 tavsiya
+  summaryBy      String? // results-analyst | manual
+  updatedAt      DateTime @updatedAt
+
+  @@unique([brandId, month])
+}
+
+// I. Sozlamalar (F49) — foydalanuvchi bo'yicha
+model UserPrefs {
+  userId     Int      @id
+  lang       String   @default("uz") // uz | ru (D10)
+  theme      String   @default("greenleaf") // greenleaf | okean | premium | minimal | pastel | terrakota
+  mode       String   @default("light") // light | dark | auto
+  font       String   @default("worksans") // worksans | inter | montserrat | system
+  size       String   @default("m") // s | m | l | xl
+  density    String   @default("comfort") // comfort | compact
+  contrast   Boolean  @default(false)
+  motion     Boolean  @default(true)
+  mentor     Boolean  @default(true)
+  remember   Boolean  @default(true)
+  lastView   String?
+  title      String   @default("") // lavozim
+  avatarPath String?
+  notifReview Boolean @default(true)
+  notifOk    Boolean  @default(true)
+  notifBad   Boolean  @default(true)
+  quietOn    Boolean  @default(false)
+  quietFrom  String   @default("22:00")
+  quietTo    String   @default("08:00")
+  cmdK       Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+// Audit: login/parol (D50), model o'zgarishlari (D51), zaxira/tiklash — parol hech qachon yozilmaydi
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actor     String
+  action    String // credentials | model_change | sessions_revoke | backup | restore | template_import | settings
+  target    String?
+  detail    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([action, createdAt])
+}
+
+// F53: namuna video → uslub kartasi (D56–D57)
+model StyleRef {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name       String
+  section    String   @default("style") // style | expert (qaysi tabda yaratilgan)
+  sourceUrl  String?
+  videoPath  String? // MEDIA_DIR ga nisbatan
+  status     String   @default("processing") // processing | ready | failed | needs_upload
+  error      String?
+  statsJson  String   @default("{}")
+  framesJson String   @default("[]")
+  transcript String   @default("")
+  cardJson   String   @default("{}")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  items      ContentItem[]
+}
+
+// F57 Profil auditi (versiyali, oxirgisi ko'rinadi)
+model ProfileAudit {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  mode       String // full | positioning
+  resultJson String   @default("{}")
+  runId      Int?
+  createdAt  DateTime @default(now())
+
+  @@index([brandId])
+}
+
+// F58 Reklama strategiyasi
+model AdPlan {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month      String // YYYY-MM
+  goal       String // sales | messages | awareness
+  productIds String   @default("[]")
+  budget     Int? // null = kiritilmagan
+  currency   String   @default("UZS")
+  note       String   @default("")
+  resultJson String   @default("{}")
+  runId      Int?
+  createdAt  DateTime @default(now())
+
+  @@index([brandId, month])
+}
+
+// F60 Maqsad va KPI (D66)
+model BrandGoal {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  month     String
+  metric    String // followers | leads | partners | sales | custom
+  label     String   @default("")
+  target    Int
+  manual    Int      @default(0) // qo'lda fakt (avtoga qo'shiladi)
+  isMain    Boolean  @default(false)
+  note      String   @default("")
+  updatedAt DateTime @updatedAt
+
+  @@unique([brandId, month, metric, label])
+}
+
+// ---------------- M12 (SPEC v2.2): F59 Hamkorlar voronkasi ----------------
+model PartnerLead {
+  id        Int       @id @default(autoincrement())
+  brandId   Int
+  brand     Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name      String
+  contact   String    @default("")
+  source    String    @default("direct") // direct | comment | story | referral | telegram | other
+  itemId    Int?
+  stage     String    @default("interested") // interested | talk | presentation | joined | rejected
+  objection String? // time | money | mlm | family | confidence | other
+  nextStep  String    @default("")
+  nextDate  String? // YYYY-MM-DD
+  note      String    @default("")
+  stageAt   DateTime  @default(now())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([brandId, stage])
+}
+
+model PartnerKit {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  resultJson String   @default("{}")
+  runId      Int?
+  createdAt  DateTime @default(now())
+}
+
+// ---------------- M13 (SPEC v2.2): F62 Loyihalar (D69) ----------------
+model Project {
+  id       Int           @id @default(autoincrement())
+  key      String        @unique
+  name     String
+  icon     String        @default("📁")
+  kind     String        @default("other") // personal | team | agency | other
+  brandIds String        @default("[]")
+  sort     Int           @default(0)
+  archived Boolean       @default(false)
+  weeks    ProjectWeek[]
+}
+
+model ProjectWeek {
+  id        Int      @id @default(autoincrement())
+  projectId Int
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  week      String // YYYY-Www (ISO, Toshkent)
+  focusJson String   @default("[]") // [{text, done}] ≤3
+  hoursPlan Int?
+  hoursFact Int?
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, week])
+}
+
+/// F61 (D70): Jamoa akademiyasi — "7 kunlik start" darslari
+model Lesson {
+  id            Int      @id @default(autoincrement())
+  sort          Int
+  day           Int
+  title         String
+  kind          String   @default("lesson") // lesson | task | script
+  outline       String   @default("")
+  bodyMd        String   @default("")
+  task          String   @default("")
+  questionsJson String   @default("[]")
+  minutes       Int      @default(10)
+  status        String   @default("draft") // draft | ready
+  runId         Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+/// F61 (D70): jamoa a'zosi (login'siz, faqat ism — T65 minimal ma'lumot)
+model TeamMember {
+  id        Int      @id @default(autoincrement())
+  name      String
+  startDate String // YYYY-MM-DD
+  stage     String   @default("new") // new | learning | active | leader
+  note      String   @default("")
+  doneJson  String   @default("[]") // o'tilgan Lesson id lari
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ================= Kontent zavodi (F70–F78, SPEC v2.4) — faqat qo'shimcha jadvallar =================
+// Mavjud jadvallarga bog'lanmaydi (Brand/ContentItem o'zgarmaydi): brandId/itemId oddiy son.
+
+model CfSetting {
+  brandId    Int      @id
+  enabled    Boolean  @default(true) // modul shu brendda yoqilganmi (o'chirsa — hamma avtomat ishlar to'xtaydi)
+  autopilot  Boolean  @default(true) // ertalabki tahlil, bank to'ldirish, haftalik avtopilot
+  bankTarget Int      @default(50)
+  lastJson   String   @default("{}") // { analyst: "YYYY-MM-DD", weekly: "YYYY-MM-DD", ... }
+  learnJson  String   @default("{}")
+  updatedAt  DateTime @updatedAt
+}
+
+model CfSeries {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  name      String
+  rubric    String?
+  format    String   @default("any") // any | reels | carousel | post | stories
+  desc      String   @default("")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+model CfIdea {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  seriesId  Int?
+  topic     String
+  rubric    String?
+  format    String   @default("reels") // reels | carousel | post | stories
+  length    String? // short | medium | long (reels)
+  funnel    String   @default("attention") // attention | trust | sale
+  ctaType   String   @default("save") // save | share | dm | follow | partner
+  about     String   @default("")
+  why       String   @default("")
+  signal    String   @default("")
+  planJson  String   @default("[]") // [{t,text}] ×5
+  hooksJson String   @default("[]") // [{key A–E, type, text}]
+  hookKey   String?
+  hookText  String   @default("")
+  star      Boolean  @default(false)
+  taste     String? // liked | disliked
+  status    String   @default("bank") // bank | production | done | rejected
+  source    String   @default("agent") // agent | owner | voice | assistant
+  itemId    Int?
+  weekId    Int?
+  fixes     Int      @default(0) // tanqidchi qayta yozdirgan soni (≤2)
+  criticJson String? // oxirgi tanqidchi bahosi
+  // v2.7-port P1 (ixtiyoriy, default'li)
+  season       String  @default("") // qish | bahor | yoz | kuz | yangi_yil | navruz | ramazon | ""
+  rejectReason String  @default("") // "Yoqmadi" sababi — g'oya beruvchiga
+  lengthManual Boolean @default(false) // davomiylikni Sevara o'zi tanlagan
+  scriptsJson  String  @default("[]") // g'oya ssenariysi versiyalari [{v,approach,blocks[{t,name,voice,screen}],facts,manual,note,at}] (oxirgi 8)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([brandId, status])
+  @@index([itemId])
+}
+
+model CfInsight {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  json      String
+  runId     Int?
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+model CfRule {
+  id        Int      @id @default(autoincrement())
+  agent     String // cf-analyst | cf-ideagen | cf-critic | cf-assistant | all
+  text      String
+  source    String   @default("")
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CfWeek {
+  id         Int       @id @default(autoincrement())
+  brandId    Int
+  weekStart  String // YYYY-MM-DD (dushanba)
+  ideaIds    String    @default("[]")
+  status     String    @default("draft") // draft | approved | rejected
+  createdAt  DateTime  @default(now())
+  approvedAt DateTime?
+  spareIds   String    @default("[]") // v2.7-port P1: zaxira mavzular (10 mavzuli reja, 7 tasi kunlarda)
+
+  @@index([brandId])
+}
+
+model CfMessage {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  role       String // user | assistant
+  text       String
+  actionsJson String  @default("[]")
+  voice      Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([brandId])
+}
+
+// ===== v2.7-port P1 =====
+/** Brend savolnomasi (7 qadam), g'oya manbasi tanlovi, DNK qoralamasi */
+model CfBrandProfile {
+  brandId     Int       @id
+  answersJson String    @default("{}") // savolnoma javoblari {kalit: matn}
+  sourcesJson String    @default("{}") // g'oya manbasi {mode: mine|rival|mix, note}
+  dnkDraft    String    @default("") // Claude yozgan DNK qoralamasi (tasdiqlanmaguncha faylga yozilmaydi)
+  dnkPrev     String    @default("") // tasdiqdan oldingi dnk.md (qaytarish uchun)
+  dnkAt       DateTime?
+  updatedAt   DateTime  @updatedAt
+}
+// ===== v2.7-port P2 =====
+// Kontent oqimi (manba flowd + growth): caption tanlovi, sifat darvozasi, muqova, sifat balli, retention, xato-qo'riqchi, savat.
+// Mavjud jadvallarga tegilmaydi: itemId / ideaId / brandId — oddiy raqam (relation yo'q).
+model KfItem {
+  id              Int       @id @default(autoincrement())
+  itemId          Int       @unique
+  captionsJson    String    @default("[]") // [{id,label,text,hashtags[],first_comment,cta}]
+  captionPickJson String    @default("") // tanlangan variant (+auto)
+  gateJson        String    @default("") // sifat darvozasi: {hash,score,why,claims,new_first,applied,running,err}
+  qualityJson     String    @default("") // sifat balli /100
+  vqaJson         String    @default("") // ffprobe tekshiruvi
+  coverJson       String    @default("") // {versionId,frames[],pick,orig}
+  avgWatch        Float? // o'rtacha ko'rish vaqti (s), qo'lda
+  dropS           Float? // ko'p chiqib ketish soniyasi (ixtiyoriy)
+  retryCount      Int       @default(0) // xato-qo'riqchi avto qayta urinish
+  cardAt          DateTime? // 48 soatlik natija kartasi xabari
+  trashedAt       DateTime? // savat (qaytariladi)
+  trashJson       String    @default("") // savatga olishdan oldingi sana/vaqt
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model KfNote {
+  id             Int      @id @default(autoincrement())
+  itemId         Int
+  t              Float // soniya
+  text           String
+  by             String   @default("")
+  status         String   @default("open") // open | done
+  auto           Boolean  @default(false) // yangi video versiyasida o'zi yopildi
+  videoVersionId Int? // izoh qaysi video versiyasiga yozilgan
+  createdAt      DateTime @default(now())
+
+  @@index([itemId])
+}
+
+model KfIdea {
+  id             Int      @id @default(autoincrement())
+  ideaId         Int      @unique
+  hookScoresJson String   @default("") // {scores:[{key,score,why}],best,by,at}
+  updatedAt      DateTime @updatedAt
+}
+
+model KfTrack {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  name      String
+  path      String // MEDIA_DIR ga nisbatan: music/<slug>/<fayl>
+  mood      String   @default("")
+  fav       Boolean  @default(false)
+  durS      Float?
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+model KfBrand {
+  id            Int      @id @default(autoincrement())
+  brandId       Int      @unique
+  favStyles     String   @default("[]") // StyleRef id lari
+  tplJson       String   @default("{}") // {style: keyingi reel uslubi, caption: standart caption varianti}
+  gateOn        Boolean  @default(true) // sifat darvozasi (tasdiqdan keyin, renderdan oldin)
+  nightOn       Boolean  @default(false) // kechki avtopilot (Claude sarflaydi — standart o'chiq)
+  bestOn        Boolean  @default(false) // haftalik eng zo'r reel tahlili (Claude) — standart o'chiq
+  autoRetry     Boolean  @default(false) // xatoda 1 marta o'zi qayta urinish (Claude) — standart o'chiq
+  bestTimesJson String   @default("") // avto joylash vaqti
+  stateJson     String   @default("{}") // tun/zaxira/haftalik holati
+  bestJson      String   @default("[]") // haftalik eng zo'r reel tahlillari
+  updatedAt     DateTime @updatedAt
+}
+// ===== v2.7-port P4 =====
+// Studiya Bosh vidjetlari va ko'rinishi (har foydalanuvchi uchun). layoutJson: {order, hidden, size}
+model StudioUi {
+  userId     Int      @id
+  layoutJson String   @default("{}")
+  headFont   String   @default("manrope") // manrope | worksans | inter | montserrat
+  updatedAt  DateTime @updatedAt
+}
+// ===== v2.7-port P3 =====
+// Videomontaj markazi va Uslub o'rgatish. Brend bilan FK yo'q (P2 kabi) — mavjud modellar o'zgarmaydi.
+// Galereya: markazga yuklangan video/rasm/musiqa (B-roll, Avto kliplar, karusel rasmlari)
+model MjAsset {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  kind      String // video | image | audio
+  name      String
+  path      String // MEDIA_DIR ga nisbatan
+  thumb     String? // poster JPG (MEDIA_DIR ga nisbatan)
+  durS      Float?
+  width     Int?
+  height    Int?
+  note      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+// Markaz ishi: auto | expert | montaj | caption | format | motion | karusel
+model MjJob {
+  id         Int      @id @default(autoincrement())
+  brandId    Int
+  tool       String
+  title      String
+  status     String   @default("queued") // queued | running | awaiting_plan | done | failed
+  progress   Int      @default(0)
+  stage      String   @default("")
+  paramsJson String   @default("{}") // tanlov chiplari: caption, hook, musiqa, sfx, rang, ritm, format, shablon
+  assetsJson String   @default("[]") // MjAsset id lari
+  itemId     Int? // expert/montaj/motion/karusel → ContentItem (mavjud zanjir)
+  resultJson String   @default("{}") // mp4, preview (720p), poster, qa hisoboti
+  error      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([brandId])
+  @@index([itemId])
+}
+
+// O'z (caption muharriri) va o'rganilgan (Uslub o'rgatish) shablonlar — har brend uchun
+model MjTemplate {
+  id        Int      @id @default(autoincrement())
+  brandId   Int
+  kind      String // caption | expert | karusel | montaj | uslub
+  name      String
+  source    String   @default("own") // own | learned
+  sampleId  Int?
+  specJson  String   @default("{}")
+  skill     String? // learned-<id> (agents-pack/.claude/skills/<skill>/SKILL.md)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([brandId, kind])
+}
+
+// Uslub o'rgatish namunasi (manba Bilim bazasi v2)
+model MjSample {
+  id           Int      @id @default(autoincrement())
+  brandId      Int
+  kind         String // montaj | expert | caption | karusel | uslub
+  title        String
+  note         String   @default("")
+  sourceUrl    String?
+  filesJson    String   @default("[]") // MEDIA_DIR ga nisbatan
+  status       String   @default("queued") // queued | measuring | asking | finalizing | learned | failed | needs_upload
+  dossierJson  String   @default("{}") // kadr-kadr o'lchovlar
+  analysisJson String   @default("{}") // agent tahlili: savollar, aspektlar, qoralama
+  answersJson  String   @default("{}")
+  templateId   Int?
+  error        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([brandId])
+}
+// ===== v2.7-port P5 =====
+// Kuzatuv (raqobatchi) akkauntlari: ro'yxat a'zoligi — Tahlilchi sozlamasidagi raqobatchilar (CfInsight kind=config, bitta manba);
+// bu jadvalda faqat akkaunt ma'lumoti (qo'lda, matn/JSON yoki skrinshotdan Claude o'qigan). brandId — oddiy son (relation yo'q).
+model KzAccount {
+  id           Int      @id @default(autoincrement())
+  brandId      Int
+  handle       String
+  name         String   @default("")
+  followers    Int?
+  postsTotal   Int?
+  avgViews     Int? // qo'lda kiritilgan o'rtacha ko'rish (videolar bo'lsa — videolardan hisoblanadi)
+  lang         String   @default("") // UZ | RU | EN | ""
+  note         String   @default("") // nega kuzatamiz
+  source       String   @default("qo'lda") // qo'lda | matn | skrinshot
+  postsJson    String   @default("[]") // [{url,title,views,likes,comments,date,format,why}]
+  analysisJson String   @default("") // Claude tahlili {summary,formats,topics,structure,take,at}
+  scannedAt    String? // YYYY-MM-DD — oxirgi ma'lumot kiritilgan kun
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([brandId, handle])
+}
+
+/** Raqobatchi hisoboti (Claude yozgan), har brendga bitta */
+model KzReport {
+  brandId   Int      @id
+  json      String   @default("")
+  updatedAt DateTime @updatedAt
+}
+// ===== v2.7-port P6 =====
+// Jamoa: yagona lenta uchun AgentRun'dan tashqari hodisalar (Nazoratchi hisoboti, trener darsi, skill tahriri tasdig'i)
+// va trener taklif qilgan agent prompt tahrirlari (tasdiq, arxiv, qaytarish). Mavjud jadvallarga tegilmaydi.
+model JmEvent {
+  id        Int      @id @default(autoincrement())
+  agent     String // cf-trainer | nazoratchi | ...
+  event     String   @default("done") // start | done | error
+  text      String
+  link      String?
+  json      String   @default("") // Nazoratchi hisoboti {issues[], health[]} va h.k.
+  brandId   Int? // null — butun jamoa
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model JmEdit {
+  id        Int       @id @default(autoincrement())
+  runId     Int? // trener AgentRun
+  agent     String // tahrir qilinadigan agent (agents-pack/.claude/agents/<agent>.md)
+  oldText   String // fayldan aynan parcha
+  newText   String
+  why       String    @default("")
+  status    String    @default("proposed") // proposed | applied | rejected | reverted | failed
+  before    String    @default("") // qo'llashdan oldingi to'liq matn (arxiv, qaytarish shundan)
+  after     String    @default("")
+  note      String    @default("")
+  decidedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([status])
+}
+// ===== v2.7-port P7 =====
+// Umumiy studiya: brendlar ustidagi studiya kutubxonasi. Ishlar mavjud MjJob (tool deck|post|style|export) da, brandId — oddiy son.
+// Uslub kartasi (manba styles.json): palitra, tipografiya, kompozitsiya, harakat, ritm, subtitr, hook, do/dont, rejim copy|inspired
+model UsStyle {
+  id        Int      @id @default(autoincrement())
+  brandId   Int? // qaysi brend ishidan olingan (null — umumiy)
+  jobId     Int?
+  name      String
+  mode      String   @default("inspired") // copy | inspired
+  source    String   @default("") // fayl nomi yoki havola (matn sifatida)
+  summary   String   @default("")
+  cardJson  String   @default("{}") // palette[{hex,role}], typography, layout, motion, pacing, subtitles, audio, hook, do[], dont[], params{copy,inspired}, metrics, by, note
+  sheet     String? // kadrlar varag'i (MEDIA_DIR ga nisbatan)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Brend-kit (manba brands.json): har brendga bitta; bo'lmasa Brend profilidagi kitJson dan olinadi
+model UsKit {
+  id          Int      @id @default(autoincrement())
+  brandId     Int      @unique
+  handle      String   @default("")
+  bg          String   @default("#FFFFFF")
+  text        String   @default("#1B1B1B")
+  accent      String   @default("#1DBD10")
+  accent2     String   @default("#0E8A0A")
+  muted       String   @default("#8A8A8A")
+  fontHead    String   @default("Montserrat")
+  fontBody    String   @default("Inter")
+  logoAssetId Int? // MjAsset (rasm)
+  updatedAt   DateTime @updatedAt
+}
+
+// Saqlangan sozlamalar (manba templates.json): {name, type, params}
+model UsTemplate {
+  id         Int      @id @default(autoincrement())
+  name       String
+  type       String // deck | post | style | export
+  paramsJson String   @default("{}")
+  createdAt  DateTime @default(now())
+}

@@ -1,0 +1,9 @@
+{
+  "colors": { "primary": "#1F2A44", "secondary": "#E8C9A0", "accent": "#C9A227", "bg": "#FBF8F3", "text": "#1F2A44" },
+  "fonts": { "heading": "Playfair Display", "body": "Montserrat" },
+  "carousel_style": "editorial",
+  "logo": "",
+  "monogram": "SS",
+  "image_style": "Elegant editorial portraits, warm beige and navy tones, modern Tashkent office, natural window light",
+  "voice_keywords": ["tajriba", "natija", "strategiya", "ishonch"]
+}

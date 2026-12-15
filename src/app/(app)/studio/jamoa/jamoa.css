@@ -1,0 +1,41 @@
+/* v2.7-port P6 — Jamoa: Zanjir kartasi, Trener, Nazoratchi, a'zolar, lenta (Sevara yashil tokenlari) */
+.jm-back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;text-decoration:none;margin:0 0 10px;font-size:15px}
+.jm-back:hover{color:var(--text)}
+.jm-chain h3 small,.jm-card h3 small{font-weight:500;color:var(--muted);margin-left:auto;font-size:13px;text-align:right}
+.jm-cs{display:flex;gap:10px;align-items:center;padding:6px 4px;position:relative}
+.jm-cs .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--acc-s,var(--soft));color:var(--accent2,var(--text));flex:none}
+.jm-cs.warn .ic{background:var(--yel-s,#fff6dc);color:var(--yel,#b7791f)}
+.jm-cs>div{min-width:0;flex:1}
+.jm-cs b{display:block;font-size:14px}
+.jm-cs small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.jm-cs>i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.jm-cs.warn>i{background:#FF9500}
+.jm-ca{width:2px;height:10px;margin-left:20px;background:color-mix(in srgb,var(--accent) 45%,transparent);border-radius:2px}
+.jm-card{margin-top:14px}
+.jm-tgl{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.jm-last{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.jm-lessons{margin:6px 0 10px;padding-left:18px;font-size:13.5px}
+.jm-lessons li{margin:3px 0}.jm-lessons li.off{opacity:.5;text-decoration:line-through}
+.jm-lessons b{color:var(--accent2,var(--text));margin-right:4px}
+.jm-h4{margin:14px 0 6px;font-size:15px}
+.jm-edit{border:1px solid var(--edge,var(--line));border-radius:14px;padding:10px;margin-top:8px}
+.jm-diff{margin:6px 0 8px;padding:8px;border-radius:10px;background:var(--surface2);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.jm-diff .add{color:var(--accent2,#0E8A0A)}.jm-diff .del{color:var(--bad,#d6453d)}
+.jm-arch{margin-top:10px}.jm-arch summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px}
+.jm-issue{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);margin-top:8px}
+.jm-issue .tx{flex:1;min-width:180px;font-size:14px}
+.jm-hl{display:flex;gap:8px;align-items:center;padding:4px 0}
+.jm-hl i{width:9px;height:9px;border-radius:50%;background:var(--accent)}.jm-hl i.warn{background:#FF9500}.jm-hl i.bad{background:var(--bad,#d6453d)}
+.jm-members{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.jm-ag{flex-direction:column;align-items:stretch;gap:6px;padding:12px}
+.jm-h{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.jm-t{flex:1;min-width:0}.jm-t b{display:block}.jm-t small{display:block;color:var(--muted);font-size:12.5px}
+.jm-more p{margin:4px 0;font-size:14px}
+.jm-res{background:var(--soft);border-radius:10px;padding:6px 8px;overflow-wrap:anywhere}
+.jm-meta{display:flex;gap:12px;flex-wrap:wrap}.jm-meta span{display:inline-flex;gap:4px;align-items:center}
+.jm-fe .jm-ft{flex:1;min-width:0;display:flex;flex-direction:column}
+.jm-fe .jm-ft span{overflow-wrap:anywhere;font-size:14px}
+.jm-fe.error .c{background:var(--red-s,#fde8e6);color:var(--red,#d6453d)}
+.jm-open{color:var(--muted);font-weight:600;font-size:13px;display:inline-flex;align-items:center;text-decoration:none}
+.jm-w .jm-fe{padding:6px 4px}
+@media (max-width:560px){.jm-members{grid-template-columns:1fr}}

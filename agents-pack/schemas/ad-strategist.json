@@ -1,0 +1,299 @@
+{
+ "type": "object",
+ "properties": {
+  "goal": {
+   "type": "string",
+   "enum": [
+    "sales",
+    "messages",
+    "awareness"
+   ]
+  },
+  "summary": {
+   "type": "string",
+   "maxLength": 400
+  },
+  "audiences": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "age": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "female",
+       "male",
+       "all"
+      ]
+     },
+     "geo": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "interests": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 250
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "age",
+     "gender",
+     "geo",
+     "interests",
+     "why"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 2,
+   "maxItems": 3
+  },
+  "creatives": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "carousel",
+       "reels",
+       "stories"
+      ]
+     },
+     "hook": {
+      "type": "string",
+      "maxLength": 90
+     },
+     "visual": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "product": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "audience": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "copies": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "primary": {
+         "type": "string",
+         "maxLength": 125
+        },
+        "headline": {
+         "type": "string",
+         "maxLength": 40
+        },
+        "cta": {
+         "type": "string",
+         "enum": [
+          "Shop now",
+          "Send message",
+          "Learn more"
+         ]
+        }
+       },
+       "required": [
+        "primary",
+        "headline",
+        "cta"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    },
+    "required": [
+     "n",
+     "format",
+     "hook",
+     "visual",
+     "product",
+     "audience",
+     "copies"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "budget_plan": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "monthly": {
+       "type": "integer"
+      },
+      "currency": {
+       "type": "string",
+       "enum": [
+        "UZS",
+        "USD"
+       ]
+      },
+      "daily": {
+       "type": "integer"
+      },
+      "week1_test": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "from_week2": {
+       "type": "string",
+       "maxLength": 300
+      }
+     },
+     "required": [
+      "monthly",
+      "currency",
+      "daily",
+      "week1_test",
+      "from_week2"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "kpis": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "target": {
+      "type": "string",
+      "maxLength": 120
+     }
+    },
+    "required": [
+     "name",
+     "target"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 4
+  },
+  "stop_rule": {
+   "type": "string",
+   "maxLength": 250
+  },
+  "policy_check": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "rule": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "rule",
+     "ok",
+     "note"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3,
+   "maxItems": 8
+  },
+  "risks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "problem": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "why": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "fix": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "problem",
+     "why",
+     "fix"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "maxItems": 6
+  },
+  "notes": {
+   "type": "string",
+   "maxLength": 500
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "goal",
+  "summary",
+  "audiences",
+  "creatives",
+  "budget_plan",
+  "kpis",
+  "stop_rule",
+  "policy_check",
+  "risks",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "ad-strategist"
+}

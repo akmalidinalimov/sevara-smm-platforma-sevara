@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "hook",
+              "value",
+              "proof",
+              "cta"
+            ]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "image_prompt_en": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "html_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "role",
+          "headline",
+          "body",
+          "image_prompt_en",
+          "html_path"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string"
+        },
+        "palette_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fonts_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "style",
+        "palette_used",
+        "fonts_used"
+      ],
+      "additionalProperties": false
+    },
+    "cta": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "concept": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "metaphor": {
+          "type": "string"
+        },
+        "rhythm": {
+          "type": "string"
+        },
+        "slide_variation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "size",
+    "slides",
+    "design",
+    "cta",
+    "notes",
+    "confidence"
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "carousel-designer"
+}

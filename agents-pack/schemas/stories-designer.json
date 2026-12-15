@@ -1,0 +1,142 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "goal": {
+   "type": "string",
+   "enum": [
+    "engage",
+    "sell",
+    "announce",
+    "behind_scenes"
+   ]
+  },
+  "size": {
+   "type": "string"
+  },
+  "frames": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "purpose": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     },
+     "sticker": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "enum": [
+           "poll",
+           "quiz",
+           "question",
+           "slider",
+           "link"
+          ]
+         },
+         "text": {
+          "type": "string"
+         },
+         "options": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "type",
+         "text",
+         "options"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "background": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "color",
+         "image",
+         "video"
+        ]
+       },
+       "prompt_en": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "prompt_en"
+      ],
+      "additionalProperties": false
+     },
+     "html_path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "purpose",
+     "text",
+     "sticker",
+     "background",
+     "html_path"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 1,
+   "maxItems": 6
+  },
+  "cta": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "title",
+  "goal",
+  "size",
+  "frames",
+  "cta",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "stories-designer"
+}

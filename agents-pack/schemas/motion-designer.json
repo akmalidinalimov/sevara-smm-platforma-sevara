@@ -1,0 +1,112 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "duration_s": {
+   "type": "integer",
+   "minimum": 5,
+   "maximum": 90
+  },
+  "fps": {
+   "type": "integer",
+   "enum": [
+    30
+   ]
+  },
+  "size": {
+   "type": "string",
+   "enum": [
+    "1080x1920"
+   ]
+  },
+  "html_path": {
+   "type": "string"
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "start_s": {
+      "type": "number"
+     },
+     "end_s": {
+      "type": "number"
+     },
+     "on_screen_text": {
+      "type": "string"
+     },
+     "motion": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "n",
+     "start_s",
+     "end_s",
+     "on_screen_text",
+     "motion"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "palette_used": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "music": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "mood": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "path",
+    "mood"
+   ],
+   "additionalProperties": false
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "title",
+  "duration_s",
+  "fps",
+  "size",
+  "html_path",
+  "scenes",
+  "palette_used",
+  "music",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,343 @@
+{
+ "type": "object",
+ "properties": {
+  "title": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "hook_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cta_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "segments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "captions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "text": {
+      "type": "string"
+     },
+     "emphasis": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "text",
+     "emphasis"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "zooms": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "scale": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "scale"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "overlays": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "text": {
+      "type": "string"
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "top",
+       "center",
+       "bottom"
+      ]
+     },
+     "style": {
+      "type": "string",
+      "enum": [
+       "title",
+       "label",
+       "number"
+      ]
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "text",
+     "position",
+     "style"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "grade": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "type": "string"
+    },
+    "brightness": {
+     "type": "number"
+    },
+    "contrast": {
+     "type": "number"
+    },
+    "saturation": {
+     "type": "number"
+    },
+    "warmth": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "preset",
+    "brightness",
+    "contrast",
+    "saturation",
+    "warmth"
+   ],
+   "additionalProperties": false
+  },
+  "caption_style": {
+   "type": "object",
+   "properties": {
+    "font": {
+     "type": "string",
+     "enum": [
+      "Montserrat Black",
+      "Montserrat ExtraBold",
+      "Montserrat Bold",
+      "Anton",
+      "Bebas Neue",
+      "Oswald Bold",
+      "Oswald SemiBold",
+      "Poppins ExtraBold",
+      "Poppins Bold",
+      "Playfair Display Black",
+      "Playfair Display Bold",
+      "Inter Black",
+      "Inter ExtraBold",
+      "Inter Bold"
+     ]
+    },
+    "size": {
+     "type": "integer"
+    },
+    "color": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "highlight": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "outline_color": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "outline": {
+     "type": "integer"
+    },
+    "box": {
+     "type": "boolean"
+    },
+    "position": {
+     "type": "string",
+     "enum": [
+      "bottom",
+      "center",
+      "lower_third"
+     ]
+    },
+    "uppercase": {
+     "type": "boolean"
+    },
+    "animation": {
+     "type": "string",
+     "enum": [
+      "pop",
+      "karaoke",
+      "fade",
+      "none"
+     ]
+    },
+    "max_words": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "font",
+    "size",
+    "color",
+    "highlight",
+    "outline_color",
+    "outline",
+    "box",
+    "position",
+    "uppercase",
+    "animation",
+    "max_words"
+   ],
+   "additionalProperties": false
+  },
+  "music": {
+   "type": "object",
+   "properties": {
+    "mood": {
+     "type": "string"
+    },
+    "volume": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "mood",
+    "volume"
+   ],
+   "additionalProperties": false
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "fx": {
+   "type": "array",
+   "description": "(ixtiyoriy): FX qatlami — yuzni yopmaydi, platforma joylaydi. Vaqtlar MANBA video bo'yicha.",
+   "maxItems": 30,
+   "items": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "giant_word",
+       "behind_word",
+       "glass_card",
+       "poster",
+       "paper_number",
+       "badge",
+       "steps"
+      ]
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "text": {
+      "type": "string"
+     },
+     "sub": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5
+     }
+    },
+    "required": [
+     "kind",
+     "start",
+     "end",
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "title",
+  "summary",
+  "hook_text",
+  "cta_text",
+  "segments",
+  "captions",
+  "zooms",
+  "overlays",
+  "grade",
+  "caption_style",
+  "music",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "montage-editor"
+}

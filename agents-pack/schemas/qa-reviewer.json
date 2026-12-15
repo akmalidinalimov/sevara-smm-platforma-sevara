@@ -1,0 +1,84 @@
+{
+ "type": "object",
+ "properties": {
+  "verdict": {
+   "type": "string",
+   "enum": [
+    "pass",
+    "pass_with_notes",
+    "fail"
+   ]
+  },
+  "score": {
+   "type": "integer"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "severity": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "major",
+       "minor"
+      ]
+     },
+     "check": {
+      "type": "string"
+     },
+     "location": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "problem": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "severity",
+     "check",
+     "location",
+     "quote",
+     "problem",
+     "fix"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "strengths": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "verdict",
+  "score",
+  "issues",
+  "strengths",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "qa-reviewer"
+}

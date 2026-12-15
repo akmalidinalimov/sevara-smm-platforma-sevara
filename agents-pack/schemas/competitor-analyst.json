@@ -1,0 +1,146 @@
+{
+ "type": "object",
+ "properties": {
+  "competitors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "positioning": {
+      "type": "string"
+     },
+     "formats": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hook_patterns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "visual_style": {
+      "type": "string"
+     },
+     "offer_communication": {
+      "type": "string"
+     },
+     "strengths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "weaknesses": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "access_issues": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "positioning",
+     "formats",
+     "hook_patterns",
+     "visual_style",
+     "offer_communication",
+     "strengths",
+     "weaknesses",
+     "sources",
+     "access_issues"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "market_patterns": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cliches_to_avoid": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "opportunities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "idea": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string"
+     },
+     "why_it_wins": {
+      "type": "string"
+     },
+     "our_strength": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "idea",
+     "format",
+     "why_it_wins",
+     "our_strength"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "competitors",
+  "market_patterns",
+  "gaps",
+  "cliches_to_avoid",
+  "opportunities",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "competitor-analyst"
+}

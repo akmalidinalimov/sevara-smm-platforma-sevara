@@ -1,0 +1,142 @@
+{
+ "type": "object",
+ "properties": {
+  "period": {
+   "type": "string"
+  },
+  "trends": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "format",
+       "topic",
+       "date",
+       "audio_style",
+       "local"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "url": {
+         "type": "string"
+        },
+        "date": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "url",
+        "date"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "fit": {
+      "type": "string"
+     },
+     "risk": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium"
+      ]
+     },
+     "expires": {
+      "type": "string"
+     },
+     "ideas": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "format": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "hook": {
+         "type": "string"
+        },
+        "execution": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "format",
+        "title",
+        "hook",
+        "execution"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "name",
+     "type",
+     "description",
+     "sources",
+     "fit",
+     "risk",
+     "expires",
+     "ideas"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "rejected": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "period",
+  "trends",
+  "rejected",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "trend-scout"
+}

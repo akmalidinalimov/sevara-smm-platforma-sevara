@@ -1,0 +1,9 @@
+{
+  "colors": { "primary": "#000000", "secondary": "#888888", "accent": "#FFCC00", "bg": "#FFFFFF", "text": "#111111" },
+  "fonts": { "heading": "Montserrat", "body": "Inter" },
+  "carousel_style": "minimal",
+  "logo": "brands/<slug>/files/logo.png",
+  "monogram": "AB",
+  "image_style": "",
+  "voice_keywords": []
+}

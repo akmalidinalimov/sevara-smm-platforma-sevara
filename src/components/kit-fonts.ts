@@ -1,0 +1,26 @@
+// Brand Kit shriftlari lokal (SPEC 15: @fontsource, kirill bilan) — jonli ko'rinish uchun
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/700.css";
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/700.css";
+import "@fontsource/raleway/400.css";
+import "@fontsource/raleway/800.css";
+import "@fontsource/nunito/400.css";
+import "@fontsource/nunito/800.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/800.css";
+import "@fontsource/rubik/400.css";
+import "@fontsource/rubik/700.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/lora/400.css";
+import "@fontsource/lora/700.css";
+import "@fontsource/merriweather/400.css";
+import "@fontsource/merriweather/700.css";
+import "@fontsource/pt-serif/400.css";
+import "@fontsource/pt-serif/700.css";
+export {};

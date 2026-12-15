@@ -1,0 +1,85 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "smm-manager",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "understood_goal",
+  "reply",
+  "actions",
+  "blockers",
+  "notes",
+  "confidence"
+ ],
+ "properties": {
+  "understood_goal": {
+   "type": "string"
+  },
+  "reply": {
+   "type": "string"
+  },
+  "actions": {
+   "type": "array",
+   "maxItems": 5,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "order",
+     "type",
+     "title",
+     "params",
+     "est_runs",
+     "reason"
+    ],
+    "properties": {
+     "order": {
+      "type": "integer"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "refresh_knowledge",
+       "monthly_plan",
+       "week_production",
+       "produce_items",
+       "monthly_report",
+       "analyze_material",
+       "ask_head"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "params": {
+      "type": "object"
+     },
+     "est_runs": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "blockers": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ }
+}

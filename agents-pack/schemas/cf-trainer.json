@@ -1,0 +1,63 @@
+{
+ "type": "object",
+ "description": "cf-trainer: reviews this profile's published results (manually entered metrics) and explains in simple Uzbek Latin what to repeat and what to avoid. Proposes at most 6 rules; the owner approves each before it reaches other agents.",
+ "properties": {
+  "summary": { "type": "string", "description": "3–5 simple Uzbek sentences for the owner: what worked, what did not, why. No jargon." },
+  "repeat": { "type": "array", "maxItems": 6, "items": { "type": "string" }, "description": "What to repeat (one short Uzbek sentence each, with the evidence: format/hook/length/series + x vs median)." },
+  "avoid": { "type": "array", "maxItems": 6, "items": { "type": "string" }, "description": "What to avoid or change (one short Uzbek sentence each, with the evidence)." },
+  "items": {
+   "type": "array", "maxItems": 20,
+   "items": {
+    "type": "object",
+    "properties": {
+     "item_id": { "type": "integer", "description": "Must be one of params.items[].item_id" },
+     "verdict": { "type": "string", "enum": ["repeat", "avoid", "neutral"] },
+     "why": { "type": "string", "description": "One Uzbek sentence: why this piece worked or failed." }
+    },
+    "required": ["item_id", "verdict", "why"]
+   }
+  },
+  "rules": {
+   "type": "array", "maxItems": 6,
+   "items": {
+    "type": "object",
+    "properties": {
+     "agent": { "type": "string", "enum": ["cf-ideagen", "cf-critic", "cf-analyst", "all"] },
+     "text": { "type": "string", "maxLength": 300, "description": "Actionable rule in Uzbek: WHEN + WHAT + HOW. Not a duplicate of params.active_rules." },
+     "why": { "type": "string", "description": "Evidence in one short Uzbek phrase (e.g. '4 ta reels, 1.8x')." }
+    },
+    "required": ["agent", "text", "why"]
+   }
+  },
+  "updates": {
+   "type": "array", "maxItems": 12, "description": "Team mode only (params.mode = team): one lesson per agent. Empty otherwise.",
+   "items": {
+    "type": "object",
+    "properties": {
+     "agent": { "type": "string", "description": "One of params.agents" },
+     "title": { "type": "string", "description": "Short title of the news or method (Uzbek)" },
+     "rule": { "type": "string", "maxLength": 300, "description": "Actionable rule for that agent: WHEN + WHAT + HOW, 1-2 Uzbek sentences" },
+     "source": { "type": "string", "description": "https link to the official source" },
+     "date": { "type": "string", "description": "YYYY-MM-DD of the news" }
+    },
+    "required": ["agent", "title", "rule"]
+   }
+  },
+  "skill_edits": {
+   "type": "array", "maxItems": 6, "description": "Team mode only: small commented edits to agent prompt files (params.prompts). The owner approves each one before it is applied.",
+   "items": {
+    "type": "object",
+    "properties": {
+     "agent": { "type": "string", "description": "params.prompts[].agent" },
+     "old": { "type": "string", "description": "Exact excerpt copied from that file, occurring once, not in the frontmatter" },
+     "new": { "type": "string", "description": "Replacement text" },
+     "why": { "type": "string", "description": "One Uzbek sentence: why (source or lesson)" }
+    },
+    "required": ["agent", "old", "new", "why"]
+   }
+  },
+  "next_step": { "type": "string", "description": "The single most useful next action for the owner this week (Uzbek)." },
+  "confidence": { "type": "string", "enum": ["low", "medium", "high"], "description": "low when fewer than params.min_rows results or results are mixed." }
+ },
+ "required": ["summary", "repeat", "avoid", "items", "rules", "next_step", "confidence"]
+}

@@ -1,0 +1,304 @@
+{
+ "type": "object",
+ "properties": {
+  "month": {
+   "type": "string"
+  },
+  "totals": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "integer"
+    },
+    "reach": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "engagement_rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "saves": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "shares": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "leads": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "follower_growth": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "items",
+    "reach",
+    "engagement_rate",
+    "saves",
+    "shares",
+    "leads",
+    "follower_growth"
+   ],
+   "additionalProperties": false
+  },
+  "by_format": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "format": {
+      "type": "string"
+     },
+     "items": {
+      "type": "integer"
+     },
+     "median_er": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "avg_reach": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "format",
+     "items",
+     "median_er",
+     "avg_reach"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "by_pillar": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "pillar": {
+      "type": "string"
+     },
+     "items": {
+      "type": "integer"
+     },
+     "median_er": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "pillar",
+     "items",
+     "median_er"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "top_items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item_id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "item_id",
+     "title",
+     "why"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "bottom_items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item_id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "item_id",
+     "title",
+     "why"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "kpi_attainment": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "kpi": {
+      "type": "string"
+     },
+     "target": {
+      "type": "string"
+     },
+     "actual": {
+      "type": "string"
+     },
+     "pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "kpi",
+     "target",
+     "actual",
+     "pct"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "insights": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "observation": {
+      "type": "string"
+     },
+     "evidence": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "observation",
+     "evidence",
+     "action"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "recommendations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "report_path": {
+   "type": "string"
+  },
+  "data_gaps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "month",
+  "totals",
+  "by_format",
+  "by_pillar",
+  "top_items",
+  "bottom_items",
+  "kpi_attainment",
+  "insights",
+  "recommendations",
+  "report_path",
+  "data_gaps",
+  "notes",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "results-analyst"
+}

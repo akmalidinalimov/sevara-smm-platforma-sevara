@@ -1,0 +1,245 @@
+{
+ "type": "object",
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "pace": {
+   "type": "object",
+   "properties": {
+    "avg_shot_s": {
+     "type": "number"
+    },
+    "cuts_per_10s": {
+     "type": "number"
+    },
+    "rhythm": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "avg_shot_s",
+    "cuts_per_10s",
+    "rhythm"
+   ],
+   "additionalProperties": false
+  },
+  "caption": {
+   "type": "object",
+   "properties": {
+    "font": {
+     "type": "string",
+     "enum": [
+      "Montserrat Black",
+      "Montserrat ExtraBold",
+      "Montserrat Bold",
+      "Anton",
+      "Bebas Neue",
+      "Oswald Bold",
+      "Oswald SemiBold",
+      "Poppins ExtraBold",
+      "Poppins Bold",
+      "Playfair Display Black",
+      "Playfair Display Bold",
+      "Inter Black",
+      "Inter ExtraBold",
+      "Inter Bold"
+     ]
+    },
+    "size": {
+     "type": "integer"
+    },
+    "color": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "highlight": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "outline_color": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "outline": {
+     "type": "integer"
+    },
+    "box": {
+     "type": "boolean"
+    },
+    "position": {
+     "type": "string",
+     "enum": [
+      "bottom",
+      "center",
+      "lower_third"
+     ]
+    },
+    "uppercase": {
+     "type": "boolean"
+    },
+    "animation": {
+     "type": "string",
+     "enum": [
+      "pop",
+      "karaoke",
+      "fade",
+      "none"
+     ]
+    },
+    "max_words": {
+     "type": "integer"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "font",
+    "size",
+    "color",
+    "highlight",
+    "outline_color",
+    "outline",
+    "box",
+    "position",
+    "uppercase",
+    "animation",
+    "max_words",
+    "notes"
+   ],
+   "additionalProperties": false
+  },
+  "zoom": {
+   "type": "object",
+   "properties": {
+    "every_s": {
+     "type": "number"
+    },
+    "scale": {
+     "type": "number"
+    },
+    "style": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "every_s",
+    "scale",
+    "style"
+   ],
+   "additionalProperties": false
+  },
+  "grade": {
+   "type": "object",
+   "properties": {
+    "preset": {
+     "type": "string"
+    },
+    "brightness": {
+     "type": "number"
+    },
+    "contrast": {
+     "type": "number"
+    },
+    "saturation": {
+     "type": "number"
+    },
+    "warmth": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "preset",
+    "brightness",
+    "contrast",
+    "saturation",
+    "warmth"
+   ],
+   "additionalProperties": false
+  },
+  "overlays": {
+   "type": "object",
+   "properties": {
+    "titles": {
+     "type": "boolean"
+    },
+    "numbers": {
+     "type": "boolean"
+    },
+    "style": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "titles",
+    "numbers",
+    "style"
+   ],
+   "additionalProperties": false
+  },
+  "transitions": {
+   "type": "string"
+  },
+  "hook_pattern": {
+   "type": "string"
+  },
+  "broll": {
+   "type": "string"
+  },
+  "music_mood": {
+   "type": "string"
+  },
+  "energy": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "do": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dont": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  }
+ },
+ "required": [
+  "name",
+  "summary",
+  "pace",
+  "caption",
+  "zoom",
+  "grade",
+  "overlays",
+  "transitions",
+  "hook_pattern",
+  "broll",
+  "music_mood",
+  "energy",
+  "do",
+  "dont",
+  "confidence"
+ ],
+ "additionalProperties": false,
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "style-analyst"
+}

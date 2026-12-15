@@ -1,0 +1,24 @@
+// R2: Greenleaf → fayllar (agents-pack) → Bilim bazasini yaratish (haqiqiy brand-analyst)
+import { db, B, ok, open, waitFor, finish } from "./common.mjs";
+const SRC = "agents-pack/brands/greenleaf";
+const { br, page } = await open();
+await page.goto(B + "/brendlar/greenleaf?tab=files");
+await page.setInputFiles(".drop input[type=file]", [`${SRC}/brand.md`, `${SRC}/history.md`, `${SRC}/instruction.md`]);
+await page.waitForSelector(".tbl >> text=instruction.md", { timeout: 20000 }).catch(() => {});
+const t0 = Date.now();
+const before = db.prepare("select max(id) m from AgentRun where brandId=2 and purpose='brand'").get().m ?? 0;
+await page.click("text=✨ Bilim bazasini yaratish");
+const run = await waitFor(() => { const r = db.prepare("select * from AgentRun where brandId=2 and purpose='brand' and id>? order by id desc").get(before); return r && ["succeeded", "failed"].includes(r.status) ? r : null; }, { timeoutMs: 20 * 60e3, page });
+const mins = ((Date.now() - t0) / 60e3).toFixed(1);
+ok("brand-analyst tugadi", run?.status === "succeeded", `${run?.status} ${run?.errorMessage ?? ""} · ${mins} daq`);
+const kb = db.prepare("select knowledgeMd from Brand where id=2").get().knowledgeMd;
+ok("KB ≥1500 belgi", kb.length >= 1500, kb.length);
+const cites = (kb.match(/\[[^\]]+\.(md|srt|pdf|docx|txt)[^\]]*\]/g) || []).length;
+ok("faktlarda manba", cites >= 5, `${cites} ta manba`);
+const out = run?.outputJson ? JSON.parse(run.outputJson) : {};
+ok("savollar/ziddiyatlar bo'limi", /savol|ziddiyat|noaniq|ochiq/i.test(kb) || Array.isArray(out.gaps), `gaps=${out.gaps?.length} conflicts=${out.conflicts?.length}`);
+await page.reload(); await page.waitForTimeout(3000);
+const body = await page.textContent("body");
+ok("UI: xato yo'q, tayyor xabari", body.includes("Bilim bazasi tayyor") && !body.includes("xato bilan tugadi"));
+await page.screenshot({ path: "tests/real/out/r2.png", fullPage: true });
+await br.close(); finish("R2");
